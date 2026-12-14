@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unic Pods | A melhor experiência</title>
+    <style>
+        /* Estilos básicos - tema escuro */
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #121212;
+            color: #ffffff;
+        }
+        header {
+            background-color: #1f1f1f;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #ff0055;
+        }
+        h1 { margin: 0; font-size: 24px; color: #ff0055; }
+        .cart-btn {
+            background: none; border: 1px solid #ff0055; color: #ff0055;
+            padding: 8px 15px; border-radius: 5px; cursor: pointer;
+        }
+        .container { padding: 20px; }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+        }
+        .product {
+            background: #1f1f1f; padding: 15px; border-radius: 8px; text-align: center;
+        }
+        .product img { width: 100%; border-radius: 5px; background: #333; height: 150px; object-fit: cover;}
+        .product h3 { margin: 10px 0 5px; font-size: 16px; }
+        .product p { margin: 0 0 10px; color: #ff0055; font-weight: bold; }
+        .btn-buy {
+            background: #ff0055; color: white; border: none;
+            padding: 10px; width: 100%; border-radius: 5px; cursor: pointer; font-weight: bold;
+        }
+
+        /* Modal de idade */
+        #age-modal {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95); display: flex; justify-content: center;
+            align-items: center; z-index: 1000; text-align: center; padding: 20px;
+        }
+        .modal-content { background: #1f1f1f; padding: 30px; border-radius: 10px; border: 1px solid #ff0055; }
+        .modal-buttons button { padding: 10px 20px; margin: 10px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        #btn-yes { background: #ff0055; color: white; }
+        #btn-no { background: #333; color: white; }
+    </style>
+</head>
+<body>
+
+    <!-- Aviso de maioridade -->
+    <div id="age-modal">
+        <div class="modal-content">
+            <h2>Você tem 18 anos ou mais?</h2>
+            <p>Este site contém produtos destinados exclusivamente a maiores de idade.</p>
+            <div class="modal-buttons">
+                <button id="btn-yes" onclick="checkAge(true)">Sim, tenho 18+</button>
+                <button id="btn-no" onclick="checkAge(false)">Não</button>
+            </div>
+        </div>
+    </div>
+
+    <header>
+        <h1>Unic Pods</h1>
+        <button class="cart-btn" onclick="viewCart()">Carrinho (<span id="cart-count">0</span>)</button>
+    </header>
+
+    <div class="container">
+        <h2>Nossos Pods</h2>
+        <div class="grid" id="product-grid">
+            <!-- Os produtos serão inseridos aqui via JavaScript -->
+        </div>
+    </div>
+
+    <script>
+        // Lógica do Aviso de Idade
+        function checkAge(isAdult) {
+            if (isAdult) {
+                document.getElementById('age-modal').style.display = 'none';
+                localStorage.setItem('ageVerified', 'true');
+            } else {
+                window.location.href = "https://www.google.com"; // Redireciona quem for menor
+            }
+        }
+
+        // Verifica se já confirmou a idade antes
+        if (localStorage.getItem('ageVerified') === 'true') {
+            document.getElementById('age-modal').style.display = 'none';
+        }
+
+        // Lista de Produtos (Você pode alterar aqui)
+        const produtos = [
+            { id: 1, nome: "Pod Unic Blue", preco: 120.00, img: "https://via.placeholder.com/150/333/fff?text=Unic+Blue" },
+            { id: 2, nome: "Pod Unic Red", preco: 120.00, img: "https://via.placeholder.com/150/333/fff?text=Unic+Red" },
+            { id: 3, nome: "Pod Unic Grape", preco: 125.00, img: "https://via.placeholder.com/150/333/fff?text=Unic+Grape" },
+            { id: 4, nome: "Pod Unic Mint", preco: 125.00, img: "https://via.placeholder.com/150/333/fff?text=Unic+Mint" }
+        ];
+
+        let cart = [];
+
+        // Renderizar produtos na tela
+        const grid = document.getElementById('product-grid');
+        produtos.forEach(prod => {
+            grid.innerHTML += `
+                <div class="product">
+                    <img src="${prod.img}" alt="${prod.nome}">
+                    <h3>${prod.nome}</h3>
+                    <p>R$ ${prod.preco.toFixed(2)}</p>
+                    <button class="btn-buy" onclick="addToCart(${prod.id})">Adicionar</button>
+                </div>
+            `;
+        });
+
+        // Função para adicionar ao carrinho
+        function addToCart(id) {
+            const item = produtos.find(p => p.id === id);
+            cart.push(item);
+            document.getElementById('cart-count').innerText = cart.length;
+            alert(item.nome + " adicionado ao carrinho!");
+        }
+
+        function viewCart() {
+            if (cart.length === 0) {
+                alert("Seu carrinho está vazio.");
+            } else {
+                let total = cart.reduce((acc, item) => acc + item.preco, 0);
+                alert(`Você tem ${cart.length} itens no carrinho.\nTotal: R$ ${total.toFixed(2)}\n\n(Em breve, integração com pagamento)`);
+            }
+        }
+    </script>
+</body>
+  </html>
