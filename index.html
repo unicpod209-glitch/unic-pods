@@ -2,96 +2,273 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Unic Pods | Qualidade em cada Puff</title>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Unic Pods | Loja Oficial</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0a0a0a;--surface:#161616;--primary:#8a2be2;--hover:#9d4edd;--text:#fff;--muted:#a0a0a0;--green:#00c853;--border:#2a2a2a}
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Montserrat',sans-serif}
+:root{
+  --bg:#08080c; --surface:#12121a; --card:#16161f; --border:#242432;
+  --primary:#8a2be2; --primary2:#6d28d9; --price:#c084fc;
+  --text:#f4f4f8; --muted:#9a9aa8; --green:#00c853;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Montserrat',sans-serif;-webkit-tap-highlight-color:transparent}
 body{background:var(--bg);color:var(--text);overflow-x:hidden}
 
-header{background:rgba(10,10,10,.95);padding:14px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100}
-.logo-img{height:42px;object-fit:contain;display:none}
-.logo-texto{font-size:20px;font-weight:800;color:var(--primary);letter-spacing:1px}
-.cart-btn{background:transparent;color:#fff;border:1px solid var(--primary);padding:9px 18px;border-radius:30px;font-weight:700;cursor:pointer;position:relative;font-size:14px}
-.cart-badge{background:#ff3b30;color:#fff;font-size:11px;font-weight:800;border-radius:50%;padding:2px 6px;position:absolute;top:-7px;right:-7px;border:2px solid #0a0a0a}
+header{
+  background:rgba(8,8,12,.95);backdrop-filter:blur(12px);
+  padding:11px 14px;display:flex;justify-content:space-between;align-items:center;
+  border-bottom:1px solid var(--border);position:sticky;top:0;z-index:120;height:56px;
+}
+.brand-logo{display:flex;align-items:center;gap:8px}
+.brand-logo img{height:34px;max-width:130px;object-fit:contain;display:none}
+.brand-text{font-size:18px;font-weight:800;letter-spacing:.5px;color:#fff}
+.brand-text span{color:#ff8a00}
+.cart-btn{
+  background:transparent;color:#fff;border:1px solid var(--primary);
+  padding:8px 14px;border-radius:999px;font-weight:700;cursor:pointer;
+  position:relative;font-size:12.5px;display:flex;align-items:center;gap:6px;
+}
+.cart-badge{
+  background:#ff3b30;color:#fff;font-size:10px;font-weight:800;border-radius:50%;
+  padding:2px 6px;position:absolute;top:-6px;right:-6px;border:2px solid var(--bg);
+}
 
-.hero img{width:100%;max-height:260px;object-fit:cover;display:block}
-.hero-css{padding:34px 20px;text-align:center;background:linear-gradient(135deg,#120024,#1a0033 50%,#0a0a0a);border-bottom:1px solid var(--border)}
-.hero-css h2{font-size:26px;font-weight:800;color:#fff;margin-bottom:8px}
-.hero-css span{color:var(--primary);font-weight:800}
-.hero-css p{color:var(--muted);font-size:13px}
+.hero img{width:100%;height:145px;object-fit:cover;display:block}
+@media(min-width:600px){.hero img{height:210px}}
+.hero-fallback{
+  padding:18px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;
+  background:linear-gradient(135deg,#16002e,#2a0a4a 55%,#0c0c14);
+  border-bottom:1px solid var(--border);
+}
+.hf-tag{display:inline-block;background:var(--primary);color:#fff;font-size:9.5px;font-weight:800;
+  padding:3px 8px;border-radius:6px;letter-spacing:.5px;margin-bottom:6px}
+.hf-title{font-size:20px;font-weight:800;line-height:1.1;color:#fff}
+.hf-sub{font-size:11px;color:#b8b8cc;margin-top:4px}
+.hf-pill{background:rgba(255,255,255,.08);border:1px solid #4a4a60;color:#fff;
+  font-weight:800;font-size:12px;padding:8px 10px;border-radius:10px}
 
-.trust{display:flex;justify-content:space-around;padding:15px 10px;background:var(--surface);border-bottom:1px solid var(--border);font-size:12px;color:var(--muted);text-align:center}
-.trust div{display:flex;flex-direction:column;align-items:center;gap:4px}
-.trust span{font-size:20px}
+.trust{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:9px 8px;
+  background:#101016;border-bottom:1px solid #1e1e2a;text-align:center;
+  font-size:10.5px;color:var(--muted);font-weight:600;
+}
+.trust div{display:flex;flex-direction:column;align-items:center;gap:3px}
+.trust span{font-size:16px}
 
-.container{padding:28px 16px;max-width:1100px;margin:0 auto}
-.title{font-size:22px;font-weight:800;border-left:4px solid var(--primary);padding-left:10px;margin-bottom:20px}
-.aviso{color:var(--muted);text-align:center;padding:30px 10px;font-size:14px}
-.retry{background:var(--primary);color:#fff;border:none;padding:12px 20px;border-radius:8px;font-weight:700;margin-top:12px;cursor:pointer}
+.brand-tabs-wrap{
+  position:sticky;top:56px;z-index:110;background:rgba(8,8,12,.94);
+  backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.06);
+}
+.brand-tabs{
+  display:flex;gap:7px;overflow-x:auto;padding:9px 12px;scrollbar-width:none;
+}
+.brand-tabs::-webkit-scrollbar{display:none}
+.tab{
+  padding:7px 12px;border-radius:999px;border:1px solid #2a2a38;background:#14141c;
+  color:#cfcfd8;font-size:11px;font-weight:700;white-space:nowrap;cursor:pointer;
+  display:flex;align-items:center;gap:6px;transition:.2s;
+}
+.tab.active{
+  background:linear-gradient(135deg,var(--primary),var(--primary2));
+  border-color:var(--primary);color:#fff;box-shadow:0 4px 12px rgba(138,43,226,.35);
+}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block;flex-shrink:0}
 
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px;text-align:center;display:flex;flex-direction:column;justify-content:space-between}
-.card img{width:100%;height:160px;object-fit:contain;background:#0f0f0f;border-radius:10px;padding:8px;margin-bottom:10px}
-.card h3{font-size:14px;margin-bottom:4px;font-weight:700}
-.card .sabores-qtd{font-size:11px;color:var(--muted);margin-bottom:6px}
-.card .price{font-size:18px;font-weight:800;color:var(--primary);margin-bottom:12px}
-.btn{background:var(--primary);color:#fff;border:none;padding:12px;border-radius:9px;font-weight:700;width:100%;cursor:pointer;font-size:14px}
+.container{padding:12px 12px 90px;max-width:1150px;margin:0 auto;scroll-margin-top:110px}
+.brand-section{margin-bottom:22px}
+.brand-head{display:flex;align-items:center;justify-content:space-between;margin:2px 4px 9px}
+.brand-title{font-size:15px;font-weight:800;display:flex;align-items:center;gap:7px;color:#fff}
+.brand-dot{width:4px;height:16px;border-radius:4px;display:inline-block}
+.brand-count{
+  font-size:10px;font-weight:700;color:var(--muted);
+  background:#171721;border:1px solid #262634;padding:3px 8px;border-radius:999px;
+}
+.grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;
+}
+@media(min-width:560px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}
+@media(min-width:860px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}}
 
-.overlay{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;justify-content:center;align-items:flex-end;z-index:1500}
+.card{
+  background:linear-gradient(180deg,#16161f,#101016);
+  border:1px solid var(--border);border-radius:14px;padding:8px;
+  display:flex;flex-direction:column;gap:6px;position:relative;transition:.2s;
+}
+.card:active{transform:scale(.98)}
+.thumb{
+  position:relative;height:108px;border-radius:10px;
+  background:radial-gradient(circle at 50% 35%,#ffffff 0%,#ececf2 100%);
+  display:flex;align-items:center;justify-content:center;padding:6px;overflow:hidden;
+}
+@media(min-width:560px){.thumb{height:132px}}
+.thumb img{width:100%;height:100%;object-fit:contain;display:block}
+.puff-badge{
+  position:absolute;top:5px;left:5px;background:rgba(8,8,14,.82);
+  color:#fff;font-size:9px;font-weight:800;padding:2px 6px;border-radius:6px;
+  letter-spacing:.2px;backdrop-filter:blur(4px);
+}
+.card-name{
+  font-size:12px;font-weight:700;line-height:1.25;color:#f2f2f7;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+  overflow:hidden;min-height:30px;
+}
+.card-meta{font-size:10px;color:var(--muted);margin-top:-2px}
+.card-price{font-size:15px;font-weight:800;color:var(--price);letter-spacing:-.2px}
+.card-btn{
+  background:linear-gradient(135deg,var(--primary),var(--primary2));
+  color:#fff;border:none;border-radius:8px;padding:8px 6px;
+  font-size:11px;font-weight:800;cursor:pointer;width:100%;
+  display:flex;align-items:center;justify-content:center;gap:4px;
+}
+
+.loading{
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  padding:40px 10px;color:var(--muted);font-size:12px;
+}
+.spinner{
+  width:26px;height:26px;border:3px solid #2a2a38;border-top-color:var(--primary);
+  border-radius:50%;animation:spin .8s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.empty{text-align:center;color:var(--muted);font-size:12.5px;padding:35px 14px;line-height:1.5}
+.retry{
+  background:var(--primary);color:#fff;border:none;padding:10px 18px;
+  border-radius:8px;font-weight:700;margin-top:12px;cursor:pointer;font-size:12px;
+}
+
+.overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(4px);
+  display:none;justify-content:center;align-items:flex-end;z-index:1500;
+}
 .overlay.on{display:flex}
-.flavor-box{background:var(--surface);width:100%;max-width:480px;border-radius:20px 20px 0 0;padding:22px;border:1px solid var(--border)}
-.flavor-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
-.flavor-head h2{font-size:17px;color:var(--primary)}
-.close{background:none;border:none;color:#aaa;font-size:26px;cursor:pointer}
-.flavors{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-height:42vh;overflow-y:auto}
-.fbtn{background:#1a1a1a;color:#fff;border:1px solid var(--border);padding:11px;border-radius:8px;font-weight:600;cursor:pointer;font-size:13px}
-.fbtn:hover{border-color:var(--primary)}
+.sheet{
+  background:#12121a;width:100%;max-width:520px;
+  border-radius:20px 20px 0 0;border:1px solid #2c2c3c;border-bottom:none;
+  padding:16px 16px 22px;max-height:85vh;display:flex;flex-direction:column;
+}
+.sheet-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}
+.sheet-head h2{font-size:15.5px;font-weight:800;color:#fff;line-height:1.25}
+.sheet-head .sub{font-size:11.5px;color:var(--price);font-weight:700;margin-top:3px}
+.close{
+  background:#1e1e29;border:none;color:#bbb;font-size:20px;width:32px;height:32px;
+  border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.flav-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;
+  overflow-y:auto;padding-bottom:4px;
+}
+.flav-item{
+  display:flex;align-items:center;gap:8px;background:#1a1a24;
+  border:1px solid #2a2a3a;border-radius:10px;padding:6px;
+  cursor:pointer;text-align:left;transition:.15s;color:#fff;
+}
+.flav-item:active{border-color:var(--primary);background:#201b2e}
+.flav-item img{
+  width:42px;height:42px;object-fit:contain;background:#f4f4f6;
+  border-radius:7px;padding:2px;flex-shrink:0;
+}
+.flav-item span{font-size:11px;font-weight:700;line-height:1.2}
+.flav-note{font-size:10px;color:#8a8a9c;text-align:center;margin-top:10px}
 
 .cart-bg{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;z-index:1000}
-.drawer{position:fixed;top:0;right:-100%;width:100%;max-width:400px;height:100%;background:#0f0f0f;z-index:1001;transition:right .3s;display:flex;flex-direction:column;border-left:1px solid var(--primary)}
+.drawer{
+  position:fixed;top:0;right:-100%;width:100%;max-width:390px;height:100%;
+  background:#0e0e15;z-index:1001;transition:right .3s cubic-bezier(.4,0,.2,1);
+  display:flex;flex-direction:column;border-left:1px solid var(--primary);
+}
 .drawer.open{right:0}
-.chead{padding:18px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
-.chead h2{font-size:19px;color:var(--primary)}
-.citems{flex:1;overflow-y:auto;padding:16px}
-.citem{display:flex;align-items:center;gap:12px;margin-bottom:16px;border-bottom:1px solid var(--border);padding-bottom:14px}
-.citem img{width:60px;height:60px;object-fit:contain;background:#0a0a0a;border-radius:8px;padding:4px}
-.cinfo{flex:1}
-.cinfo h4{font-size:13px;margin-bottom:3px}
-.tag{font-size:11px;color:var(--primary);background:rgba(138,43,226,.15);padding:2px 6px;border-radius:4px;display:inline-block;margin-bottom:3px}
-.cinfo p{font-size:13px;font-weight:700}
-.qty{display:flex;align-items:center;gap:8px;background:#1a1a1a;padding:5px 8px;border-radius:7px}
-.qbtn{background:none;border:none;color:#fff;font-weight:800;font-size:15px;cursor:pointer;padding:0 4px}
-.cfoot{padding:18px;border-top:1px solid var(--border);background:#0a0a0a}
-.promo{background:rgba(0,200,83,.12);border:1px solid var(--green);color:var(--green);padding:10px;border-radius:8px;font-size:12px;text-align:center;margin-bottom:12px;display:none;font-weight:700}
-.row{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:6px}
+.chead{
+  padding:16px;border-bottom:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center;
+}
+.chead h2{font-size:17px;color:var(--primary);font-weight:800}
+.citems{flex:1;overflow-y:auto;padding:14px}
+.citem{
+  display:flex;align-items:center;gap:10px;margin-bottom:14px;
+  border-bottom:1px solid #20202c;padding-bottom:12px;
+}
+.citem img{
+  width:56px;height:56px;object-fit:contain;background:#f4f4f6;
+  border-radius:8px;padding:3px;flex-shrink:0;
+}
+.cinfo{flex:1;min-width:0}
+.cinfo h4{font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag{
+  font-size:9.5px;color:var(--price);background:rgba(138,43,226,.16);
+  padding:2px 6px;border-radius:4px;display:inline-block;margin:3px 0;font-weight:700;
+}
+.cinfo p{font-size:12px;font-weight:800}
+.qty{
+  display:flex;align-items:center;gap:7px;background:#1a1a24;
+  padding:4px 6px;border-radius:7px;border:1px solid #282838;
+}
+.qbtn{
+  background:none;border:none;color:#fff;font-weight:800;font-size:15px;
+  cursor:pointer;padding:0 3px;line-height:1;
+}
+.cfoot{padding:16px;border-top:1px solid var(--border);background:#0a0a10}
+.promo{
+  background:rgba(0,200,83,.12);border:1px solid var(--green);color:var(--green);
+  padding:9px;border-radius:8px;font-size:11px;text-align:center;
+  margin-bottom:10px;display:none;font-weight:700;line-height:1.35;
+}
+.row{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-bottom:5px}
 .row.disc{color:var(--green);font-weight:700}
-.row.total{font-size:20px;font-weight:800;color:#fff;border-top:1px solid var(--border);padding-top:10px;margin-top:8px;margin-bottom:14px}
-.checkout{background:var(--green);color:#fff;border:none;padding:16px;border-radius:10px;font-weight:800;width:100%;cursor:pointer;font-size:15px;text-transform:uppercase}
+.row.total{
+  font-size:19px;font-weight:800;color:#fff;border-top:1px solid var(--border);
+  padding-top:9px;margin-top:7px;margin-bottom:13px;
+}
+.checkout{
+  background:var(--green);color:#fff;border:none;padding:15px;border-radius:10px;
+  font-weight:800;width:100%;cursor:pointer;font-size:13.5px;text-transform:uppercase;letter-spacing:.5px;
+}
+.cart-empty{text-align:center;padding:30px 12px;color:var(--muted);font-size:12.5px}
+.cart-empty .card-btn{margin-top:14px;padding:11px}
 
-#age{position:fixed;inset:0;background:#000;display:flex;justify-content:center;align-items:center;z-index:2000;padding:20px;text-align:center}
-.agebox{background:#121212;padding:36px 22px;border-radius:16px;border:1px solid var(--primary);max-width:400px;width:100%}
-.agebox h2{margin-bottom:10px;font-size:20px}
-.agebox p{color:var(--muted);font-size:13px;margin-bottom:20px}
-.btnyes{background:var(--primary);color:#fff;border:none;padding:15px;border-radius:10px;font-weight:800;width:100%;cursor:pointer}
-.btnno{background:#2a2a2a;color:var(--muted);border:none;padding:13px;border-radius:10px;font-weight:700;width:100%;margin-top:10px;cursor:pointer}
+#checkoutOverlay{z-index:1600}
+.summary-item{
+  display:flex;justify-content:space-between;gap:10px;font-size:12px;
+  padding:7px 0;border-bottom:1px solid #222230;color:#ddd;
+}
+.summary-item span:last-child{font-weight:700;color:#fff;white-space:nowrap}
+
+#age{
+  position:fixed;inset:0;background:radial-gradient(circle at 50% 30%,#1a0a2e,#000 70%);
+  display:flex;justify-content:center;align-items:center;z-index:3000;padding:18px;text-align:center;
+}
+.agebox{
+  background:#12121a;padding:30px 20px;border-radius:18px;
+  border:1px solid var(--primary);max-width:370px;width:100%;
+  box-shadow:0 20px 60px rgba(0,0,0,.6);
+}
+.age-badge{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:54px;height:54px;border-radius:50%;background:rgba(138,43,226,.15);
+  border:1px solid var(--primary);color:var(--price);font-weight:800;font-size:16px;margin-bottom:14px;
+}
+.agebox h2{margin-bottom:8px;font-size:19px;font-weight:800}
+.agebox p{color:var(--muted);font-size:12.5px;margin-bottom:20px;line-height:1.5}
+.btnyes{background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;border:none;padding:15px;border-radius:10px;font-weight:800;width:100%;cursor:pointer;font-size:13px}
+.btnno{background:#242430;color:var(--muted);border:none;padding:12px;border-radius:10px;font-weight:700;width:100%;margin-top:9px;cursor:pointer;font-size:12px}
 </style>
 </head>
 <body>
 
 <div id="age">
   <div class="agebox">
+    <div class="age-badge">18+</div>
     <h2>Você tem 18 anos ou mais?</h2>
     <p>Este site contém produtos destinados exclusivamente a maiores de idade.</p>
-    <button class="btnyes" onclick="checkAge(true)">SIM, TENHO 18+</button>
-    <button class="btnno" onclick="checkAge(false)">NÃO</button>
+    <button class="btnyes" onclick="checkAge(true)">SIM, TENHO 18 ANOS OU MAIS</button>
+    <button class="btnno" onclick="checkAge(false)">NÃO, SAIR</button>
   </div>
 </div>
 
 <header>
-  <img id="logoImg" class="logo-img" alt="Unic Pods">
-  <div id="logoTexto" class="logo-texto">UNIC PODS</div>
+  <div class="brand-logo">
+    <img id="logoImg" alt="Unic Pods">
+    <div id="logoText" class="brand-text">UNIC<span>POD</span></div>
+  </div>
   <button class="cart-btn" onclick="toggleCart(true)">🛒 Carrinho <span class="cart-badge" id="badge">0</span></button>
 </header>
 
@@ -100,23 +277,30 @@ header{background:rgba(10,10,10,.95);padding:14px 18px;display:flex;justify-cont
 <div class="trust">
   <div><span>🛡️</span>Compra Segura</div>
   <div><span>⚡</span>Envio Rápido</div>
-  <div><span>💎</span>Produtos Originais</div>
+  <div><span>💎</span>100% Originais</div>
 </div>
 
-<div class="container">
-  <h2 class="title">Mais Vendidos</h2>
-  <div class="grid" id="grid">
-    <div class="aviso" style="grid-column:1/-1">Carregando catálogo de produtos...</div>
+<div class="brand-tabs-wrap">
+  <div class="brand-tabs" id="brandTabs"></div>
+</div>
+
+<div class="container" id="catalogoTop">
+  <div id="catalogo">
+    <div class="loading"><div class="spinner"></div><span>Carregando catálogo...</span></div>
   </div>
 </div>
 
-<div class="overlay" id="flavOverlay" onclick="closeFlavors(event)">
-  <div class="flavor-box" onclick="event.stopPropagation()">
-    <div class="flavor-head">
-      <h2 id="flavTitle">Escolha o sabor</h2>
+<div class="overlay" id="flavorOverlay" onclick="closeFlavors(event)">
+  <div class="sheet" onclick="event.stopPropagation()">
+    <div class="sheet-head">
+      <div>
+        <h2 id="sheetTitle">Escolha o sabor</h2>
+        <div class="sub" id="sheetPrice"></div>
+      </div>
       <button class="close" onclick="closeFlavors()">×</button>
     </div>
-    <div class="flavors" id="flavList"></div>
+    <div class="flav-grid" id="flavGrid"></div>
+    <div class="flav-note">Toque em um sabor para adicionar ao carrinho</div>
   </div>
 </div>
 
@@ -128,251 +312,528 @@ header{background:rgba(10,10,10,.95);padding:14px 18px;display:flex;justify-cont
   </div>
   <div class="citems" id="cartItems"></div>
   <div class="cfoot">
-    <div class="promo" id="promoBox">🎉 Pague 2 Leve 3! Item grátis aplicado!</div>
+    <div class="promo" id="promoBox"></div>
     <div class="row"><span>Subtotal:</span><span id="sub">R$ 0,00</span></div>
-    <div class="row disc" id="discRow" style="display:none"><span>Desconto:</span><span id="disc">- R$ 0,00</span></div>
+    <div class="row disc" id="discRow" style="display:none"><span>Desconto Pague 2 Leve 3:</span><span id="disc">- R$ 0,00</span></div>
     <div class="row total"><span>Total:</span><span id="tot">R$ 0,00</span></div>
-    <button class="checkout" onclick="checkout()">Finalizar Compra</button>
+    <button class="checkout" onclick="abrirCheckout()">Finalizar Compra</button>
   </div>
 </div>
 
-<script>
-const REPO='unicpod209-glitch/unic-pods';
-const BRANCH='main';
+<div class="overlay" id="checkoutOverlay" onclick="fecharCheckout(event)">
+  <div class="sheet" onclick="event.stopPropagation()">
+    <div class="sheet-head">
+      <div>
+        <h2>Resumo do Pedido</h2>
+        <div class="sub" id="checkoutTotal">Total: R$ 0,00</div>
+      </div>
+      <button class="close" onclick="fecharCheckout()">×</button>
+    </div>
+    <div id="checkoutList" style="overflow-y:auto;max-height:42vh;margin-bottom:12px"></div>
+    <div style="background:#1a1a24;border:1px solid #2e2e40;border-radius:10px;padding:10px;font-size:11px;color:#b8b8c8;text-align:center;margin-bottom:12px;line-height:1.45">
+      O pagamento seguro via Pix/Cartão será liberado em breve nesta loja.
+    </div>
+    <button class="card-btn" style="padding:12px;font-size:12.5px" id="btnCopiar" onclick="copiarPedido()">Copiar resumo do pedido</button>
+  </div>
+  </div><script>
+const REPO = 'unicpod209-glitch/unic-pods';
+const BRANCH = 'main';
+const CART_KEY = 'unicpods_cart_v2';
 
-// Preços por marca/produto (edite aqui se quiser)
-const TABELA_PRECOS=[
-  {c:'black sheep',p:200},
-  {c:'elfbar ice king',p:180},
-  {c:'elfbar te30k',p:180},
-  {c:'ignite',p:190},
-  {c:'life pod',p:150},
-  {c:'nikbar',p:140},
-  {c:'oxbar',p:160},
-  {c:'elbaf',p:160},
-  {c:'dinner lady',p:160}
+const BRAND_RULES = [
+  { nome:'Black Sheep', re:/black\s*sheep/i, cor:'#f59e0b', ordem:1 },
+  { nome:'Elfbar',      re:/elf\s*bar/i,     cor:'#38bdf8', ordem:2 },
+  { nome:'Ignite',      re:/ignite/i,        cor:'#ef4444', ordem:3 },
+  { nome:'Nikbar',      re:/nik\s*bar/i,     cor:'#22c55e', ordem:4 },
+  { nome:'Life Pod',    re:/life\s*pod|lifepod/i, cor:'#a3e635', ordem:5 },
+  { nome:'Oxbar',       re:/ox\s*bar|oxbar/i, cor:'#ec4899', ordem:6 },
+  { nome:'Elbaf',       re:/elbaf/i,         cor:'#eab308', ordem:7 },
+  { nome:'Dinner Lady', re:/dinner\s*lady/i, cor:'#f97316', ordem:8 },
+  { nome:'Lost Mary',   re:/lost\s*mary/i,   cor:'#14b8a6', ordem:9 },
+  { nome:'Geek Bar',    re:/geek\s*bar/i,    cor:'#6366f1', ordem:10 },
+  { nome:'Vozol',       re:/vozol/i,         cor:'#e11d48', ordem:11 },
+  { nome:'Xros',        re:/xros/i,          cor:'#0ea5e9', ordem:12 }
 ];
 
-let prods={}, cart=[], current=null;
+const PRECO_RULES = [
+  { re:/black\s*sheep.*(30k|30\.000)/i, p:200 },
+  { re:/black\s*sheep/i, p:200 },
+  { re:/ignite.*v500/i, p:220 },
+  { re:/ignite.*(v300|v250|v400)/i, p:180 },
+  { re:/ignite.*(40|40\.000|40000)/i, p:190 },
+  { re:/ignite/i, p:170 },
+  { re:/elf\s*bar.*ice\s*king/i, p:190 },
+  { re:/elf\s*bar/i, p:180 },
+  { re:/nik\s*bar/i, p:140 },
+  { re:/life\s*pod/i, p:150 },
+  { re:/ox\s*bar/i, p:160 },
+  { re:/elbaf/i, p:160 },
+  { re:/dinner\s*lady/i, p:160 }
+];
+
+let marcas = [];
+let prods = {};
+let marcaAtivaIndex = -1;
+let currentProd = null;
+let cart = [];
+let lastOrderText = '';
+
+function escapeHtml(str){
+  return String(str).replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+}
 
 function checkAge(ok){
-  if(ok){document.getElementById('age').style.display='none';localStorage.setItem('ageOk','1');}
-  else{window.location.href='https://www.google.com';}
+  if(ok){
+    document.getElementById('age').style.display = 'none';
+    localStorage.setItem('ageOk','1');
+  }else{
+    window.location.href = 'https://www.google.com';
+  }
 }
-if(localStorage.getItem('ageOk')==='1'){document.getElementById('age').style.display='none';}
+if(localStorage.getItem('ageOk') === '1'){
+  document.getElementById('age').style.display = 'none';
+}
 
-function precoDoProduto(nome){
-  const lower=nome.toLowerCase();
-  for(const item of TABELA_PRECOS){
-    if(lower.includes(item.c)) return item.p;
+function detectarMarca(texto){
+  for(const r of BRAND_RULES){
+    if(r.re.test(texto)) return r;
+  }
+  const base = texto.split(' - ')[0].trim();
+  const words = base.split(/\s+/).filter(w => !/^(pod|pods|refil|dispositivo)$/i.test(w));
+  const primeira = (words[0] || base.split(/\s+/)[0] || 'Outros');
+  const nome = primeira.charAt(0).toUpperCase() + primeira.slice(1).toLowerCase();
+  return { nome, cor:'#8a2be2', ordem:99 };
+}
+
+function getPreco(nome){
+  for(const r of PRECO_RULES){
+    if(r.re.test(nome)) return r.p;
   }
   return 150;
 }
 
+function extrairPuffBadge(nome){
+  const s = nome.toUpperCase();
+  let m = s.match(/(\d{1,3})\s*K\b/);
+  if(m) return m[1] + 'K';
+  m = s.match(/(\d{2})\.000/);
+  if(m) return m[1] + 'K';
+  m = s.match(/\b(V\d{2,3})\b/);
+  if(m) return m[1];
+  return '';
+}
+
+function parseArquivo(file){
+  const nome = file.name.replace(/\.[^.]+$/, '').trim();
+  const partes = nome.split(' - ');
+  let modelo, sabor;
+  if(partes.length >= 2){
+    modelo = partes[0].trim();
+    sabor = partes.slice(1).join(' - ').trim();
+  }else{
+    modelo = nome;
+    sabor = 'Sortido';
+  }
+  const marca = detectarMarca(modelo + ' ' + nome);
+  const imgUrl = file.download_url || `https://raw.githubusercontent.com/${REPO}/${BRANCH}/${encodeURIComponent(file.name)}`;
+  return {
+    modelo,
+    sabor,
+    marca: marca.nome,
+    cor: marca.cor,
+    ordem: marca.ordem,
+    preco: getPreco(modelo + ' ' + nome),
+    img: imgUrl,
+    arquivo: file.name
+  };
+}
+
 async function carregarCatalogo(){
-  const grid=document.getElementById('grid');
+  const catalogo = document.getElementById('catalogo');
+  catalogo.innerHTML = '<div class="loading"><div class="spinner"></div><span>Carregando catálogo...</span></div>';
   try{
-    const res=await fetch(`https://api.github.com/repos/${REPO}/contents/?ref=${BRANCH}`);
-    if(!res.ok) throw new Error('Falha ao consultar GitHub');
-    const files=await res.json();
-    const imagens=files.filter(f=>f.type==='file' && /\.(jpe?g|png|webp|gif|avif|bmp)$/i.test(f.name));
+    const res = await fetch(`https://api.github.com/repos/${REPO}/contents/?ref=${BRANCH}`);
+    if(!res.ok) throw new Error('Erro GitHub');
+    const files = await res.json();
 
-    let logoUrl=null, bannerUrl=null;
+    const imagens = files
+      .filter(f => f.type === 'file' && /\.(jpe?g|png|webp|gif|avif)$/i.test(f.name))
+      .sort((a,b) => a.name.localeCompare(b.name, 'pt-BR', { sensitivity:'base' }));
 
-    // Logo e Banner automáticos
-    const logoFile=imagens.find(f=>/logo/i.test(f.name) && !/banner|promo/i.test(f.name));
+    const logoFile = imagens.find(f => /logo/i.test(f.name) && !/banner|promo|capa|hero/i.test(f.name));
+    const bannerFile = imagens.find(f => /banner|promo|capa|hero/i.test(f.name));
+
     if(logoFile){
-      logoUrl=logoFile.download_url;
-      document.getElementById('logoImg').src=logoUrl;
-      document.getElementById('logoImg').style.display='block';
-      document.getElementById('logoTexto').style.display='none';
+      const logoImg = document.getElementById('logoImg');
+      logoImg.src = logoFile.download_url;
+      logoImg.style.display = 'block';
+      document.getElementById('logoText').style.display = 'none';
     }
 
-    const bannerFile=imagens.find(f=>/banner|promo|capa|hero/i.test(f.name));
+    const heroArea = document.getElementById('heroArea');
     if(bannerFile){
-      bannerUrl=bannerFile.download_url;
-      document.getElementById('heroArea').innerHTML=`<img src="${bannerUrl}" alt="Promoção">`;
+      heroArea.innerHTML = `<img src="${bannerFile.download_url}" alt="Mega Promoção de Pods">`;
     }else{
-      document.getElementById('heroArea').innerHTML=`
-        <div class="hero-css">
-          <h2>MEGA PROMOÇÃO <span>DE PODS</span></h2>
-          <p>Pague 2 e Leve 3 • Produtos Originais</p>
-        </div>`;
-    }
-
-    // Filtrar imagens de produto (excluir logo/banner)
-    const prodFiles=imagens.filter(f=>f!==logoFile && f!==bannerFile);
-
-    const grupos={};
-    prodFiles.forEach(f=>{
-      const semExt=f.name.replace(/\.[^.]+$/,'');
-      let produto='', sabor='';
-      if(semExt.includes(' - ')){
-        const idx=semExt.indexOf(' - ');
-        produto=semExt.slice(0,idx).trim();
-        sabor=semExt.slice(idx+3).trim();
-      }else{
-        produto=semExt.trim();
-        sabor='Sortido';
-      }
-      const key=produto.toLowerCase();
-      if(!grupos[key]){
-        grupos[key]={nome:produto, preco:precoDoProduto(produto), sabores:[]};
-      }
-      grupos[key].sabores.push({sabor, img:f.download_url || ('./'+encodeURIComponent(f.name))});
-    });
-
-    // Ordenar por prioridade de marca
-    const ordem=['black sheep','elfbar','ignite','nikbar','life pod','oxbar','elbaf','dinner lady'];
-    const lista=Object.entries(grupos).sort((a,b)=>{
-      const ia=ordem.findIndex(o=>a[0].includes(o));
-      const ib=ordem.findIndex(o=>b[0].includes(o));
-      return (ia===-1?99:ia)-(ib===-1?99:ib);
-    });
-
-    prods={};
-    grid.innerHTML='';
-    lista.forEach(([key,g],index)=>{
-      const id=index+1;
-      prods[id]={nome:g.nome, preco:g.preco, sabores:g.sabores};
-      const capa=g.sabores[0].img;
-      grid.innerHTML+=`
-        <div class="card">
-          <img src="${capa}" alt="${g.nome}" loading="lazy">
+      heroArea.innerHTML = `
+        <div class="hero-fallback">
           <div>
-            <h3>${g.nome}</h3>
-            <div class="sabores-qtd">${g.sabores.length} sabor(es)</div>
-            <p class="price">R$ ${g.preco.toFixed(2).replace('.',',')}</p>
+            <div class="hf-tag">MEGA PROMOÇÃO</div>
+            <div class="hf-title">Pague 2 e Leve 3</div>
+            <div class="hf-sub">Pods originais • Entrega rápida</div>
           </div>
-          <button class="btn" onclick="openFlavors(${id})">Adicionar</button>
+          <div class="hf-pill">18+</div>
         </div>`;
+    }
+
+    const prodFiles = imagens.filter(f => f !== logoFile && f !== bannerFile);    const marcasMap = new Map();
+    prodFiles.forEach(f => {
+      const item = parseArquivo(f);
+      if(!marcasMap.has(item.marca)){
+        marcasMap.set(item.marca, {
+          nome: item.marca, cor: item.cor, ordem: item.ordem, modelos: new Map()
+        });
+      }
+      const mObj = marcasMap.get(item.marca);
+      const modKey = item.modelo.toLowerCase().replace(/\s+/g,' ');
+      if(!mObj.modelos.has(modKey)){
+        mObj.modelos.set(modKey, {
+          modelo: item.modelo,
+          preco: item.preco,
+          sabores: []
+        });
+      }
+      const mod = mObj.modelos.get(modKey);
+      const saborKey = item.sabor.toLowerCase();
+      if(!mod.sabores.some(s => s.sabor.toLowerCase() === saborKey)){
+        mod.sabores.push({ sabor: item.sabor, img: item.img, arquivo: item.arquivo });
+      }
     });
 
-    if(lista.length===0){
-      grid.innerHTML='<div class="aviso" style="grid-column:1/-1">Nenhuma imagem de produto encontrada. Suba fotos com o nome "Produto - Sabor.jpg".</div>';
+    marcas = Array.from(marcasMap.values()).sort((a,b) =>
+      a.ordem - b.ordem || a.nome.localeCompare(b.nome)
+    );
+
+    prods = {};
+    let nextId = 1;
+    marcas.forEach(marca => {
+      marca.modelos = Array.from(marca.modelos.values()).sort((a,b) =>
+        a.modelo.localeCompare(b.modelo)
+      );
+      marca.modelos.forEach(mod => {
+        mod.id = nextId;
+        prods[nextId] = {
+          id: nextId,
+          nome: mod.modelo,
+          marca: marca.nome,
+          cor: marca.cor,
+          preco: mod.preco,
+          sabores: mod.sabores
+        };
+        nextId++;
+      });
+    });
+
+    if(marcas.length === 0){
+      catalogo.innerHTML = '<div class="empty">Nenhuma foto de produto encontrada.<br>Suba imagens no padrão <b>Produto - Sabor.jpg</b>.</div>';
+      return;
     }
+
+    renderTabs();
+    renderCatalogo();
   }catch(e){
-    grid.innerHTML=`<div class="aviso" style="grid-column:1/-1">
-      Não foi possível carregar as fotos do GitHub agora.<br>
-      <button class="retry" onclick="carregarCatalogo()">Tentar novamente</button>
-    </div>`;
+    catalogo.innerHTML = `
+      <div class="empty">
+        Não foi possível carregar o catálogo agora.<br>
+        Verifique a conexão e tente novamente.
+        <br><button class="retry" onclick="carregarCatalogo()">Tentar novamente</button>
+      </div>`;
   }
 }
 
-function openFlavors(id){
-  current=id;
-  const p=prods[id];
-  document.getElementById('flavTitle').innerText='Escolha o sabor: '+p.nome;
-  const box=document.getElementById('flavList');
-  box.innerHTML='';
-  p.sabores.forEach((s,idx)=>{
-    box.innerHTML+=`<button class="fbtn" onclick="addCart(${idx})">${s.sabor}</button>`;
+function renderTabs(){
+  const box = document.getElementById('brandTabs');
+  let html = `<button class="tab ${marcaAtivaIndex === -1 ? 'active' : ''}" onclick="filtrarMarca(-1)">Todas</button>`;
+  marcas.forEach((m, i) => {
+    html += `<button class="tab ${marcaAtivaIndex === i ? 'active' : ''}" onclick="filtrarMarca(${i})">
+      <span class="dot" style="background:${m.cor}"></span>${escapeHtml(m.nome)}
+    </button>`;
   });
-  document.getElementById('flavOverlay').classList.add('on');
+  box.innerHTML = html;
+}
+
+function filtrarMarca(idx){
+  marcaAtivaIndex = idx;
+  renderTabs();
+  renderCatalogo();
+  document.getElementById('catalogoTop').scrollIntoView({ behavior:'smooth', block:'start' });
+}
+
+function renderCatalogo(){
+  const box = document.getElementById('catalogo');
+  const mostrar = marcaAtivaIndex === -1 ? marcas : [marcas[marcaAtivaIndex]];
+  let html = '';
+
+  mostrar.forEach(marca => {
+    let cards = '';
+    marca.modelos.forEach(mod => {
+      const qtd = mod.sabores.length;
+      const capa = mod.sabores[0].img;
+      const badge = extrairPuffBadge(mod.modelo);
+      cards += `
+        <article class="card">
+          <div class="thumb">
+            ${badge ? `<span class="puff-badge">${badge}</span>` : ''}
+            <img src="${capa}" alt="${escapeHtml(mod.modelo)}" loading="lazy"
+              onerror="this.onerror=null;this.src='https://placehold.co/300x300/f4f4f6/666?text=Sem+Foto'">
+          </div>
+          <div>
+            <div class="card-name">${escapeHtml(mod.modelo)}</div>
+            <div class="card-meta">${qtd > 1 ? qtd + ' sabores disponíveis' : '1 sabor disponível'}</div>
+          </div>
+          <div class="card-price">R$ ${mod.preco.toFixed(2).replace('.',',')}</div>
+          <button class="card-btn" onclick="openFlavors(${mod.id})">Escolher sabor</button>
+        </article>`;
+    });
+
+    html += `
+      <section class="brand-section">
+        <div class="brand-head">
+          <h3 class="brand-title">
+            <span class="brand-dot" style="background:${marca.cor}"></span>${escapeHtml(marca.nome)}
+          </h3>
+          <span class="brand-count">${marca.modelos.length} modelo${marca.modelos.length > 1 ? 's' : ''}</span>
+        </div>
+        <div class="grid">${cards}</div>
+      </section>`;
+  });
+
+  box.innerHTML = html;
+    }function openFlavors(id){
+  currentProd = prods[id];
+  if(!currentProd) return;
+  document.getElementById('sheetTitle').innerText = currentProd.nome;
+  document.getElementById('sheetPrice').innerText =
+    `R$ ${currentProd.preco.toFixed(2).replace('.',',')} • ${currentProd.marca} • ${currentProd.sabores.length} sabor${currentProd.sabores.length > 1 ? 'es' : ''}`;
+
+  const grid = document.getElementById('flavGrid');
+  grid.innerHTML = '';
+  currentProd.sabores.forEach((s, idx) => {
+    grid.innerHTML += `
+      <button class="flav-item" onclick="addToCart(${currentProd.id}, ${idx})">
+        <img src="${s.img}" alt="${escapeHtml(s.sabor)}" loading="lazy"
+          onerror="this.onerror=null;this.src='https://placehold.co/100x100/f4f4f6/666?text=Pod'">
+        <span>${escapeHtml(s.sabor)}</span>
+      </button>`;
+  });
+
+  document.getElementById('flavorOverlay').classList.add('on');
 }
 
 function closeFlavors(e){
-  if(e && e.target!==e.currentTarget) return;
-  document.getElementById('flavOverlay').classList.remove('on');
-  current=null;
+  if(e && e.target !== e.currentTarget) return;
+  document.getElementById('flavorOverlay').classList.remove('on');
+  currentProd = null;
 }
 
-function addCart(idx){
-  const p=prods[current];
-  const s=p.sabores[idx];
-  const uid=current+'-'+idx;
-  const ex=cart.find(i=>i.uid===uid);
-  if(ex){ ex.qty++; }
-  else{
+try{
+  const saved = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+  if(Array.isArray(saved)) cart = saved;
+}catch(e){ cart = []; }
+
+function saveCart(){
+  localStorage.setItem(CART_KEY, JSON.stringify(cart));
+}
+
+function addToCart(prodId, saborIdx){
+  const p = prods[prodId];
+  if(!p) return;
+  const s = p.sabores[saborIdx];
+  const uid = prodId + '-' + saborIdx;
+  const existente = cart.find(i => i.uid === uid);
+  if(existente){
+    existente.qty++;
+  }else{
     cart.push({
       uid,
-      nome:p.nome,
-      preco:p.preco,
-      img:s.img,
-      sabor:s.sabor,
-      qty:1
+      prodId,
+      nome: p.nome,
+      marca: p.marca,
+      preco: p.preco,
+      img: s.img,
+      sabor: s.sabor,
+      qty: 1
     });
   }
+  saveCart();
   updateBadge();
   closeFlavors();
   toggleCart(true);
 }
 
 function toggleCart(open){
-  const d=document.getElementById('drawer'), b=document.getElementById('cartBg');
-  if(open){ d.classList.add('open'); b.style.display='block'; renderCart(); }
-  else{ d.classList.remove('open'); b.style.display='none'; }
+  const d = document.getElementById('drawer');
+  const b = document.getElementById('cartBg');
+  if(open){
+    d.classList.add('open');
+    b.style.display = 'block';
+    renderCart();
+  }else{
+    d.classList.remove('open');
+    b.style.display = 'none';
+  }
 }
 
-function updateQty(uid,delta){
-  const item=cart.find(i=>i.uid===uid);
+function updateQty(uid, delta){
+  const item = cart.find(i => i.uid === uid);
   if(!item) return;
-  item.qty+=delta;
-  if(item.qty<=0) cart=cart.filter(i=>i.uid!==uid);
+  item.qty += delta;
+  if(item.qty <= 0){
+    cart = cart.filter(i => i.uid !== uid);
+  }
+  saveCart();
   updateBadge();
   renderCart();
 }
 
 function updateBadge(){
-  document.getElementById('badge').innerText=cart.reduce((a,i)=>a+i.qty,0);
+  const total = cart.reduce((acc, i) => acc + i.qty, 0);
+  document.getElementById('badge').innerText = total;
+}
+
+function calcularTotais(){
+  let subtotal = 0, totalItens = 0, precos = [];
+  cart.forEach(i => {
+    subtotal += i.preco * i.qty;
+    totalItens += i.qty;
+    for(let k = 0; k < i.qty; k++) precos.push(i.preco);
+  });
+  let desconto = 0;
+  const grupos = Math.floor(totalItens / 3);
+  if(grupos > 0){
+    precos.sort((a,b) => a - b);
+    for(let k = 0; k < grupos; k++) desconto += precos[k];
+  }
+  return { subtotal, desconto, totalItens, totalFinal: subtotal - desconto };
 }
 
 function renderCart(){
-  const box=document.getElementById('cartItems');
-  if(cart.length===0){
-    box.innerHTML='<p style="color:#777;text-align:center;margin-top:20px">Seu carrinho está vazio.</p>';
-    document.getElementById('sub').innerText='R$ 0,00';
-    document.getElementById('tot').innerText='R$ 0,00';
-    document.getElementById('promoBox').style.display='none';
-    document.getElementById('discRow').style.display='none';
+  const box = document.getElementById('cartItems');
+  const promoBox = document.getElementById('promoBox');
+  const discRow = document.getElementById('discRow');
+
+  if(cart.length === 0){
+    box.innerHTML = `
+      <div class="cart-empty">
+        Seu carrinho está vazio.
+        <button class="card-btn" onclick="toggleCart(false)">Ver catálogo</button>
+      </div>`;
+    document.getElementById('sub').innerText = 'R$ 0,00';
+    document.getElementById('tot').innerText = 'R$ 0,00';
+    promoBox.style.display = 'none';
+    discRow.style.display = 'none';
     return;
   }
-  box.innerHTML='';
-  let sub=0,totalItens=0,precos=[];
-  cart.forEach(i=>{
-    sub+=i.preco*i.qty;
-    totalItens+=i.qty;
-    for(let x=0;x<i.qty;x++) precos.push(i.preco);
-    box.innerHTML+=`
+
+  box.innerHTML = '';
+  cart.forEach(i => {
+    box.innerHTML += `
       <div class="citem">
-        <img src="${i.img}" alt="${i.nome}">
+        <img src="${i.img}" alt="${escapeHtml(i.nome)}"
+          onerror="this.onerror=null;this.src='https://placehold.co/100x100/f4f4f6/666?text=Pod'">
         <div class="cinfo">
-          <h4>${i.nome}</h4>
-          <span class="tag">Sabor: ${i.sabor}</span>
+          <h4>${escapeHtml(i.nome)}</h4>
+          <span class="tag">Sabor: ${escapeHtml(i.sabor)}</span>
           <p>R$ ${i.preco.toFixed(2).replace('.',',')}</p>
         </div>
         <div class="qty">
-          <button class="qbtn" onclick="updateQty('${i.uid}',-1)">-</button>
+          <button class="qbtn" onclick="updateQty('${i.uid}', -1)">−</button>
           <span>${i.qty}</span>
-          <button class="qbtn" onclick="updateQty('${i.uid}',1)">+</button>
+          <button class="qbtn" onclick="updateQty('${i.uid}', 1)">+</button>
         </div>
       </div>`;
   });
 
-  let desconto=0;
-  if(totalItens>=3){
-    const gratis=Math.floor(totalItens/3);
-    precos.sort((a,b)=>a-b);
-    for(let x=0;x<gratis;x++) desconto+=precos[x];
-  }
-  const totalFinal=sub-desconto;
-  document.getElementById('sub').innerText='R$ '+sub.toFixed(2).replace('.',',');
-  document.getElementById('tot').innerText='R$ '+totalFinal.toFixed(2).replace('.',',');
-  if(desconto>0){
-    document.getElementById('promoBox').style.display='block';
-    document.getElementById('discRow').style.display='flex';
-    document.getElementById('disc').innerText='- R$ '+desconto.toFixed(2).replace('.',',');
+  const { subtotal, desconto, totalItens, totalFinal } = calcularTotais();
+
+  document.getElementById('sub').innerText = 'R$ ' + subtotal.toFixed(2).replace('.',',');
+  document.getElementById('tot').innerText = 'R$ ' + totalFinal.toFixed(2).replace('.',',');
+
+  if(desconto > 0){
+    promoBox.style.display = 'block';
+    promoBox.style.background = 'rgba(0,200,83,.12)';
+    promoBox.style.borderColor = 'var(--green)';
+    promoBox.style.color = 'var(--green)';
+    promoBox.innerHTML = `🎉 <strong>Pague 2 Leve 3 aplicado!</strong><br>Você economizou R$ ${desconto.toFixed(2).replace('.',',')}`;
+    discRow.style.display = 'flex';
+    document.getElementById('disc').innerText = '- R$ ' + desconto.toFixed(2).replace('.',',');
   }else{
-    document.getElementById('promoBox').style.display='none';
-    document.getElementById('discRow').style.display='none';
+    promoBox.style.display = 'block';
+    promoBox.style.background = 'rgba(138,43,226,.12)';
+    promoBox.style.borderColor = 'var(--primary)';
+    promoBox.style.color = '#d8b4fe';
+    const falta = 3 - totalItens;
+    promoBox.innerHTML = `💡 Adicione mais ${falta} item${falta > 1 ? 's' : ''} e leve 3<br><small>O item mais barato sai grátis no Pague 2 Leve 3</small>`;
+    discRow.style.display = 'none';
   }
 }
 
-function checkout(){
-  if(cart.length===0) return;
-  alert('Carrinho pronto! Próximo passo: integrar o gateway de pagamento.');
+function abrirCheckout(){
+  if(cart.length === 0) return;
+  const { subtotal, desconto, totalFinal } = calcularTotais();
+  const list = document.getElementById('checkoutList');
+
+  let html = '';
+  let texto = '*Resumo do Pedido - Unic Pods*\n\n';
+  cart.forEach(i => {
+    const linhaTotal = i.preco * i.qty;
+    html += `<div class="summary-item">
+      <span>${i.qty}x ${escapeHtml(i.nome)} (${escapeHtml(i.sabor)})</span>
+      <span>R$ ${linhaTotal.toFixed(2).replace('.',',')}</span>
+    </div>`;
+    texto += `${i.qty}x ${i.nome} - Sabor: ${i.sabor} — R$ ${linhaTotal.toFixed(2).replace('.',',')}\n`;
+  });
+
+  if(desconto > 0){
+    html += `<div class="summary-item" style="color:var(--green);border-bottom:none">
+      <span>Desconto Pague 2 Leve 3</span>
+      <span style="color:var(--green)">- R$ ${desconto.toFixed(2).replace('.',',')}</span>
+    </div>`;
+    texto += `\nDesconto Pague 2 Leve 3: - R$ ${desconto.toFixed(2).replace('.',',')}\n`;
+  }
+
+  list.innerHTML = html;
+  document.getElementById('checkoutTotal').innerText = 'Total: R$ ' + totalFinal.toFixed(2).replace('.',',');
+  texto += `\nTotal: R$ ${totalFinal.toFixed(2).replace('.',',')}`;
+  lastOrderText = texto;
+
+  document.getElementById('btnCopiar').innerText = 'Copiar resumo do pedido';
+  document.getElementById('checkoutOverlay').classList.add('on');
 }
 
+function fecharCheckout(e){
+  if(e && e.target !== e.currentTarget) return;
+  document.getElementById('checkoutOverlay').classList.remove('on');
+}
+
+async function copiarPedido(){
+  const btn = document.getElementById('btnCopiar');
+  try{
+    await navigator.clipboard.writeText(lastOrderText);
+    btn.innerText = 'Pedido copiado!';
+    setTimeout(() => btn.innerText = 'Copiar resumo do pedido', 2000);
+  }catch(e){
+    const ta = document.createElement('textarea');
+    ta.value = lastOrderText;
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand('copy'); }catch(_){}
+    document.body.removeChild(ta);
+    btn.innerText = 'Pedido copiado!';
+    setTimeout(() => btn.innerText = 'Copiar resumo do pedido', 2000);
+  }
+}
+
+updateBadge();
 carregarCatalogo();
 </script>
 </body>
