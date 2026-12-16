@@ -2,9 +2,9 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0">
 <title>Unic Pods | Loja Oficial</title>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#08080c;--surface:#12121a;--card:#16161f;--border:#242432;--primary:#8a2be2;--primary2:#6d28d9;--price:#c084fc;--text:#f4f4f8;--muted:#9a9aa8;--green:#00c853;--red:#ff3b30}
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Montserrat',sans-serif;-webkit-tap-highlight-color:transparent}
@@ -44,14 +44,15 @@ header{background:rgba(8,8,12,.95);backdrop-filter:blur(12px);padding:11px 14px;
 .brand-dot{width:4px;height:16px;border-radius:4px;display:inline-block}
 .brand-count{font-size:10px;font-weight:700;color:var(--muted);background:#171721;border:1px solid #262634;padding:3px 8px;border-radius:999px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-@media(min-width:560px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}
+.grid.one{grid-template-columns:minmax(0,210px);justify-content:center}
+@media(min-width:560px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.grid.one{grid-template-columns:minmax(0,220px)}}
 @media(min-width:860px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}}
 .card{background:linear-gradient(180deg,#16161f,#101016);border:1px solid var(--border);border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:5px;position:relative;transition:.2s}
 .card:active{transform:scale(.98)}
 .thumb{position:relative;height:108px;border-radius:10px;background:radial-gradient(circle at 50% 35%,#fff 0%,#ececf2 100%);display:flex;align-items:center;justify-content:center;padding:6px;overflow:hidden}
 @media(min-width:560px){.thumb{height:132px}}
 .thumb img{width:100%;height:100%;object-fit:contain;display:block}
-.puff-badge{position:absolute;top:5px;left:5px;background:rgba(8,8,14,.82);color:#fff;font-size:9px;font-weight:800;padding:2px 6px;border-radius:6px;letter-spacing:.2px;backdrop-filter:blur(4px)}
+.puff-badge{position:absolute;top:5px;left:5px;background:rgba(8,8,14,.82);color:#fff;font-size:9px;font-weight:800;padding:2px 6px;border-radius:6px;backdrop-filter:blur(4px)}
 .promo-badge{position:absolute;top:5px;right:5px;background:var(--red);color:#fff;font-size:9px;font-weight:800;padding:2px 6px;border-radius:6px}
 .card-name{font-size:12px;font-weight:700;line-height:1.25;color:#f2f2f7;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:30px}
 .card-meta{font-size:10px;color:var(--muted);margin-top:-2px}
@@ -63,98 +64,6 @@ header{background:rgba(8,8,12,.95);backdrop-filter:blur(12px);padding:11px 14px;
 @keyframes spin{to{transform:rotate(360deg)}}
 .empty{text-align:center;color:var(--muted);font-size:12.5px;padding:35px 14px;line-height:1.5}
 .retry{background:var(--primary);color:#fff;border:none;padding:10px 18px;border-radius:8px;font-weight:700;margin-top:12px;cursor:pointer;font-size:12px}
-</style>
-</head>
-<body><div id="age">
-  <div class="agebox">
-    <div class="age-badge">18+</div>
-    <h2>Você tem 18 anos ou mais?</h2>
-    <p>Este site contém produtos destinados exclusivamente a maiores de idade.</p>
-    <button class="btnyes" onclick="checkAge(true)">SIM, TENHO 18 ANOS OU MAIS</button>
-    <button class="btnno" onclick="checkAge(false)">NÃO, SAIR</button>
-  </div>
-</div>
-
-<header>
-  <div class="brand-logo">
-    <img id="logoImg" alt="Unic Pods">
-    <div id="logoText" class="brand-text">UNIC<span>POD</span></div>
-  </div>
-  <button class="cart-btn" onclick="toggleCart(true)">🛒 Carrinho <span class="cart-badge" id="badge">0</span></button>
-</header>
-
-<div class="hero" id="heroArea"></div>
-
-<div class="trust">
-  <div><span>🛡️</span>Compra Segura</div>
-  <div><span>⚡</span>Envio Rápido</div>
-  <div><span>💎</span>100% Originais</div>
-</div>
-
-<div class="brand-tabs-wrap">
-  <div class="brand-tabs" id="brandTabs"></div>
-</div>
-
-<div class="search-wrap">
-  <div class="search-box">
-    <span>🔎</span>
-    <input id="searchInput" type="search" placeholder="Buscar pod ou sabor..." oninput="aplicarBusca(this.value)">
-  </div>
-</div>
-
-<div class="container" id="catalogoTop">
-  <div class="info-bar" id="infoBar"></div>
-  <div id="catalogo">
-    <div class="loading"><div class="spinner"></div><span>Carregando catálogo...</span></div>
-  </div>
-</div>
-
-<div class="overlay" id="flavorOverlay" onclick="closeFlavors(event)">
-  <div class="sheet" onclick="event.stopPropagation()">
-    <div class="sheet-head">
-      <div>
-        <h2 id="sheetTitle">Escolha o sabor</h2>
-        <div class="sub" id="sheetPrice"></div>
-      </div>
-      <button class="close" onclick="closeFlavors()">×</button>
-    </div>
-    <div class="flav-grid" id="flavGrid"></div>
-    <div class="flav-note">Toque em um sabor para adicionar ao carrinho</div>
-  </div>
-</div>
-
-<div class="cart-bg" id="cartBg" onclick="toggleCart(false)"></div>
-<div class="drawer" id="drawer">
-  <div class="chead">
-    <h2>Seu Carrinho</h2>
-    <button class="close" onclick="toggleCart(false)">×</button>
-  </div>
-  <div class="citems" id="cartItems"></div>
-  <div class="cfoot">
-    <div class="promo" id="promoBox"></div>
-    <div class="row"><span>Subtotal:</span><span id="sub">R$ 0,00</span></div>
-    <div class="row disc" id="discRow" style="display:none"><span>Desconto Pague 2 Leve 3:</span><span id="disc">- R$ 0,00</span></div>
-    <div class="row total"><span>Total:</span><span id="tot">R$ 0,00</span></div>
-    <button class="checkout" onclick="abrirCheckout()">Finalizar Compra</button>
-  </div>
-</div>
-
-<div class="overlay" id="checkoutOverlay" onclick="fecharCheckout(event)">
-  <div class="sheet" onclick="event.stopPropagation()">
-    <div class="sheet-head">
-      <div>
-        <h2>Resumo do Pedido</h2>
-        <div class="sub" id="checkoutTotal">Total: R$ 0,00</div>
-      </div>
-      <button class="close" onclick="fecharCheckout()">×</button>
-    </div>
-    <div id="checkoutList" style="overflow-y:auto;max-height:42vh;margin-bottom:12px"></div>
-    <div style="background:#1a1a24;border:1px solid #2e2e40;border-radius:10px;padding:10px;font-size:11px;color:#b8b8c8;text-align:center;margin-bottom:12px;line-height:1.45">
-      Preços já com 40% OFF. O pagamento seguro via Pix/Cartão será liberado em breve.
-    </div>
-    <button class="card-btn" style="padding:12px;font-size:12.5px" id="btnCopiar" onclick="copiarPedido()">Copiar resumo do pedido</button>
-  </div>
-</div><style>
 .overlay{position:fixed;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(4px);display:none;justify-content:center;align-items:flex-end;z-index:1500}
 .overlay.on{display:flex}
 .sheet{background:#12121a;width:100%;max-width:520px;border-radius:20px 20px 0 0;border:1px solid #2c2c3c;border-bottom:none;padding:16px 16px 22px;max-height:85vh;display:flex;flex-direction:column}
@@ -198,20 +107,93 @@ header{background:rgba(8,8,12,.95);backdrop-filter:blur(12px);padding:11px 14px;
 .btnyes{background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;border:none;padding:15px;border-radius:10px;font-weight:800;width:100%;cursor:pointer;font-size:13px}
 .btnno{background:#242430;color:var(--muted);border:none;padding:12px;border-radius:10px;font-weight:700;width:100%;margin-top:9px;cursor:pointer;font-size:12px}
 </style>
+</head>
+<body>
+<div id="age">
+  <div class="agebox">
+    <div class="age-badge">18+</div>
+    <h2>Você tem 18 anos ou mais?</h2>
+    <p>Este site contém produtos destinados exclusivamente a maiores de idade.</p>
+    <button class="btnyes" onclick="checkAge(true)">SIM, TENHO 18 ANOS OU MAIS</button>
+    <button class="btnno" onclick="checkAge(false)">NÃO, SAIR</button>
+  </div>
+</div>
 
-<script>
-const REPO='unicpod209-glitch/unic-pods';
-const BRANCH='main';
-const CART_KEY='unicpods_cart_v3';
-const DESCONTO=0.4;
-const FATOR=1-DESCONTO;
+<header>
+  <div class="brand-logo">
+    <img id="logoImg" alt="Unic Pods">
+    <div id="logoText" class="brand-text">UNIC<span>POD</span></div>
+  </div>
+  <button class="cart-btn" onclick="toggleCart(true)">🛒 Carrinho <span class="cart-badge" id="badge">0</span></button>
+</header>
+
+<div class="hero" id="heroArea"></div>
+
+<div class="trust">
+  <div><span>🛡️</span>Compra Segura</div>
+  <div><span>⚡</span>Envio Rápido</div>
+  <div><span>💎</span>100% Originais</div>
+</div>
+
+<div class="brand-tabs-wrap"><div class="brand-tabs" id="brandTabs"></div></div>
+
+<div class="search-wrap">
+  <div class="search-box">
+    <span>🔎</span>
+    <input id="searchInput" type="search" placeholder="Buscar pod ou sabor..." oninput="aplicarBusca(this.value)">
+  </div>
+</div>
+
+<div class="container" id="catalogoTop">
+  <div class="info-bar" id="infoBar"></div>
+  <div id="catalogo"><div class="loading"><div class="spinner"></div><span>Carregando catálogo...</span></div></div>
+</div>
+
+<div class="overlay" id="flavorOverlay" onclick="closeFlavors(event)">
+  <div class="sheet" onclick="event.stopPropagation()">
+    <div class="sheet-head">
+      <div><h2 id="sheetTitle">Escolha o sabor</h2><div class="sub" id="sheetPrice"></div></div>
+      <button class="close" onclick="closeFlavors()">×</button>
+    </div>
+    <div class="flav-grid" id="flavGrid"></div>
+    <div class="flav-note">Toque em um sabor para adicionar ao carrinho</div>
+  </div>
+</div>
+
+<div class="cart-bg" id="cartBg" onclick="toggleCart(false)"></div>
+<div class="drawer" id="drawer">
+  <div class="chead"><h2>Seu Carrinho</h2><button class="close" onclick="toggleCart(false)">×</button></div>
+  <div class="citems" id="cartItems"></div>
+  <div class="cfoot">
+    <div class="promo" id="promoBox"></div>
+    <div class="row"><span>Subtotal:</span><span id="sub">R$ 0,00</span></div>
+    <div class="row disc" id="discRow" style="display:none"><span>Desconto Pague 2 Leve 3:</span><span id="disc">- R$ 0,00</span></div>
+    <div class="row total"><span>Total:</span><span id="tot">R$ 0,00</span></div>
+    <button class="checkout" onclick="abrirCheckout()">Finalizar Compra</button>
+  </div>
+</div>
+
+<div class="overlay" id="checkoutOverlay" onclick="fecharCheckout(event)">
+  <div class="sheet" onclick="event.stopPropagation()">
+    <div class="sheet-head">
+      <div><h2>Resumo do Pedido</h2><div class="sub" id="checkoutTotal">Total: R$ 0,00</div></div>
+      <button class="close" onclick="fecharCheckout()">×</button>
+    </div>
+    <div id="checkoutList" style="overflow-y:auto;max-height:42vh;margin-bottom:12px"></div>
+    <div style="background:#1a1a24;border:1px solid #2e2e40;border-radius:10px;padding:10px;font-size:11px;color:#b8b8c8;text-align:center;margin-bottom:12px;line-height:1.45">
+      Ofertas especiais aplicadas. Pagamento seguro via Pix/Cartão será liberado em breve.
+    </div>
+    <button class="card-btn" style="padding:12px;font-size:12.5px" id="btnCopiar" onclick="copiarPedido()">Copiar resumo do pedido</button>
+  </div>
+      </div><script>
+const REPO='unicpod209-glitch/unic-pods',BRANCH='main',CART_KEY='unicpods_cart_v6',MIN_POD=89.90;
 
 const BRAND_RULES=[
   {nome:'Black Sheep',re:/black\s*sheep/,cor:'#f59e0b',ordem:1},
   {nome:'Elfbar',re:/elf\s*bar/,cor:'#38bdf8',ordem:2},
   {nome:'Ignite',re:/ignite/,cor:'#ef4444',ordem:3},
   {nome:'Nikbar',re:/nik\s*bar/,cor:'#22c55e',ordem:4},
-  {nome:'Life Pod',re:/life\s*pod|lifepod/,cor:'#a3e635',ordem:5},
+  {nome:'Life Pod',re:/life\s*pod/,cor:'#a3e635',ordem:5},
   {nome:'Oxbar',re:/ox\s*bar|oxbar/,cor:'#ec4899',ordem:6},
   {nome:'Elbaf',re:/elbaf/,cor:'#eab308',ordem:7},
   {nome:'Dinner Lady',re:/dinner\s*lady/,cor:'#f97316',ordem:8},
@@ -220,392 +202,249 @@ const BRAND_RULES=[
   {nome:'Vozol',re:/vozol/,cor:'#e11d48',ordem:11},
   {nome:'RandM',re:/randm|tornado/,cor:'#f43f5e',ordem:12},
   {nome:'Zero Pod',re:/zero\s*pod/,cor:'#8b5cf6',ordem:13},
-  {nome:'Xros',re:/xros/,cor:'#0ea5e9',ordem:14}
+  {nome:'Vaporesso',re:/vaporesso|xros/,cor:'#0ea5e9',ordem:14},
+  {nome:'Voopoo',re:/voopoo|argus/,cor:'#64748b',ordem:15},
+  {nome:'Maskking',re:/maskking/,cor:'#dc2626',ordem:16},
+  {nome:'Uwell',re:/uwell|caliburn/,cor:'#0284c7',ordem:17},
+  {nome:'Smok',re:/smok/,cor:'#475569',ordem:18},
+  {nome:'Geekvape',re:/geekvape/,cor:'#65a30d',ordem:19},
+  {nome:'Zomo',re:/zomo/,cor:'#9333ea',ordem:20},
+  {nome:'Nasty Juice',re:/nasty/,cor:'#facc15',ordem:21},
+  {nome:'Refis / Acessórios',re:/refil|resisten|coil|juice|nic\s*salt|born|30ml|60ml/,cor:'#94a3b8',ordem:22}
 ];
 
-// Preços já com 40% OFF aplicado sobre a média de mercado
+// base = média de mercado; alto:true = 40% OFF; refil/small = pode ficar abaixo de 89,90
 const PRECO_RULES=[
-  {re:/black\s*sheep.*(30k|30\.000)/,p:87.00},
-  {re:/black\s*sheep/,p:96.00},
-  {re:/ignite.*v500/,p:132.00},
-  {re:/ignite.*v400/,p:94.90},
-  {re:/ignite.*v300/,p:93.00},
-  {re:/ignite.*v250/,p:84.00},
-  {re:/ignite.*(v200|frozen)/,p:78.00},
-  {re:/ignite.*v155/,p:72.00},
-  {re:/ignite.*v80/,p:66.00},
-  {re:/ignite.*v55/,p:77.90},
-  {re:/ignite/,p:93.00},
-  {re:/elf\s*bar.*ice\s*king/,p:80.40},
-  {re:/elf\s*bar.*te\s*30k/,p:72.60},
-  {re:/elf\s*bar/,p:78.00},
-  {re:/nik\s*bar/,p:59.90},
-  {re:/life\s*pod/,p:56.30},
-  {re:/ox\s*bar/,p:75.00},
-  {re:/elbaf/,p:96.00},
-  {re:/dinner\s*lady/,p:77.90},
-  {re:/lost\s*mary/,p:102.00},
-  {re:/geek\s*bar/,p:108.00},
-  {re:/vozol/,p:102.00},
-  {re:/randm|tornado/,p:96.00},
-  {re:/zero\s*pod/,p:90.00},
-  {re:/maskking/,p:96.00},
-  {re:/xros/,p:120.00},
-  {re:/nic\s*salt|born/,p:54.00}
+  {re:/refil|resisten|coil|juice|nic\s*salt|born|30ml|60ml|zomo|nasty/,base:95,alto:true,small:true},
+  {re:/black\s*sheep/,base:160,alto:true},
+  {re:/ignite.*(v500|50|50000)/,base:220,alto:true},
+  {re:/ignite.*(40|40000)/,base:165,alto:true},
+  {re:/ignite.*(300|v300|v250|v400)/,base:155,alto:true},
+  {re:/ignite/,base:130,alto:false},
+  {re:/lost\s*mary/,base:165,alto:true},
+  {re:/ox\s*bar/,base:180,alto:true},
+  {re:/elbaf/,base:160,alto:true},
+  {re:/vozol/,base:170,alto:true},
+  {re:/randm|tornado/,base:160,alto:true},
+  {re:/geek\s*bar/,base:180,alto:true},
+  {re:/voopoo|argus|vaporesso|xros|geekvape|uwell|caliburn|smok/,base:200,alto:true},
+  {re:/elf\s*bar.*ice\s*king/,base:134,alto:false},
+  {re:/elf\s*bar.*te\s*30k/,base:121,alto:false},
+  {re:/elf\s*bar.*bc\s*10000|elf\s*bar.*bc10000/,base:115,alto:false},
+  {re:/elf\s*bar.*bc\s*5000|elf\s*bar.*bc5000/,base:100,alto:false},
+  {re:/elf\s*bar/,base:100,alto:false},
+  {re:/nik\s*bar/,base:100,alto:false},
+  {re:/life\s*pod/,base:94,alto:false},
+  {re:/zero\s*pod/,base:110,alto:false},
+  {re:/dinner\s*lady/,base:130,alto:false},
+  {re:/maskking/,base:75,alto:false}
 ];
 
-let marcas=[],prods={},marcaAtivaIndex=-1,currentProd=null,cart=[],lastOrderText='',termoBusca='';function normalizeText(str){
-  return String(str).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
-    .replace(/[_-]+/g,' ').replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim();
-}
-function escapeHtml(str){
-  return String(str).replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
-}
-function formatBRL(v){return 'R$ '+Number(v).toFixed(2).replace('.',',');}
+const MAP_GEMINI={
+  '26a9905883a':[['Life Pod','Life Pod 6000','Mango Ice'],['Nikbar','Nikbar 10K','Blue Razz Ice (Azul)'],['Nikbar','Nikbar 10K','Blue Razz Ice (Gradiente)'],['Nikbar','Nikbar 10K','Blueberry Ice']],
+  '72f5b206cb6f':[['Black Sheep','Black Sheep 30K','Sortido'],['Black Sheep','Black Sheep 30K','Grape Ice'],['Elfbar','Elfbar BC5000','Blue Razz Ice'],['Elfbar','Elfbar BC5000','Blue Razz Ice (Display)']],
+  '80469ec92dc':[['Elfbar','Elfbar BC5000','Blue Razz Ice (Rosa)'],['Voopoo','Voopoo Argus 30W','Sortido'],['Ignite','Ignite','Berry Blast'],['Elfbar','Elfbar BC10000','Blue Razz Ice']],
+  'bd60708caa1':[['Life Pod','Life Pod Eco 10K','Strawberry Bubblegum'],['Oxbar','Oxbar Magic Maze Pro 2','Blue Razz'],['Lost Mary','Lost Mary MO20000 Pro','Blue Razz Ice'],['Elbaf','Elbaf 20K','Ice Fruit']]
+};
 
-function checkAge(ok){
-  if(ok){document.getElementById('age').style.display='none';localStorage.setItem('ageOk','1');}
-  else{window.location.href='https://www.google.com';}
-}
-if(localStorage.getItem('ageOk')==='1'){document.getElementById('age').style.display='none';}
+const MAP_FILE=[
+  ['Maskking','Maskking High GT','Strawberry Lush Ice'],['Zero Pod','Zero Pod 10K Ice','Watermelon Bubblegum Ice'],['RandM','RandM Tornado 12000','Blueberry Raspberry'],['Vozol','Vozol Star 20000','Grape Ice / Watermelon'],['Geek Bar','Geek Bar Pulse 15000','Blue Razz Ice'],['Elbaf','Elbaf 20K','Ice Fruit'],['Dinner Lady','Dinner Lady Luma 20K','Lemon Tart / Strawberry Ice'],['Lost Mary','Lost Mary MO20000 Pro','Blue Razz Ice'],['Oxbar','Oxbar Magic Maze Pro 2','Blue Razz'],['Life Pod','Life Pod Eco 10K','Strawberry Bubblegum'],['Nikbar','Nikbar 10K','Uva'],['Black Sheep','Black Sheep 30K','Strawberry Bubble / Sour Pineapple'],['Elfbar','Elfbar BC10000','Blue Razz Ice'],['Ignite','Ignite','Berry Blast']
+];
 
-function detectarMarca(texto){
-  const t=normalizeText(texto);
-  for(const r of BRAND_RULES){if(r.re.test(t))return r;}
-  const base=t.split(' ').filter(w=>w&&!/^(pod|pods|refil|dispositivo|kit)$/.test(w));
-  const first=base[0]||'outros';
-  return {nome:first.charAt(0).toUpperCase()+first.slice(1),cor:'#8a2be2',ordem:99};
+const MAP_HASH=[
+  {p:'2c8bb370',item:['Vozol','Vozol Star 20000','Grape Ice / Watermelon']},
+  {p:'91b1f880',item:['RandM','RandM Tornado 12000','Blueberry Raspberry']}
+];
+
+let marcas=[],prods={},marcaAtivaIndex=-1,currentProd=null,cart=[],lastOrderText='',termoBusca='';
+const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[_-]+/g,' ').replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim();
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const brl=v=>'R$ '+Number(v).toFixed(2).replace('.',',');
+const urlImg=p=>`https://raw.githubusercontent.com/${REPO}/${BRANCH}/${String(p).replace(/^\/+/,'').split('/').map(encodeURIComponent).join('/')}`;
+
+function checkAge(ok){if(ok){document.getElementById('age').style.display='none';localStorage.setItem('ageOk','1');}else{window.location.href='https://www.google.com';}}
+if(localStorage.getItem('ageOk')==='1')document.getElementById('age').style.display='none';
+
+function detectarMarca(txt){
+  const t=norm(txt);
+  for(const r of BRAND_RULES)if(r.re.test(t))return r;
+  const w=t.split(' ').filter(x=>x&&!/^(pod|pods|refil|dispositivo|kit|puffs)$/.test(x));
+  const f=w[0]||'outros';
+  return{nome:f[0].toUpperCase()+f.slice(1),cor:'#8a2be2',ordem:99};
 }
-function getPrecoFinal(nome){
-  const t=normalizeText(nome);
-  for(const r of PRECO_RULES){if(r.re.test(t))return r.p;}
-  return Math.round(150*FATOR*100)/100; // R$ 90,00 padrão
+
+function calcPreco(nome){
+  const t=norm(nome);
+  for(const r of PRECO_RULES){
+    if(r.re.test(t)){
+      let final=r.alto?r.base*0.6:r.base*0.8;
+      if(!r.small)final=Math.max(MIN_POD,final);
+      final=Math.max(9.90,Math.floor(final)+0.90);
+      let orig=Math.max(r.base,final+10);
+      orig=Math.floor(orig)+0.90;
+      if(orig<=final)orig=final+10;
+      return{preco:final,orig:orig,desc:r.alto?'-40%':'-20%'};
+    }
+  }
+  return{preco:MIN_POD,orig:99.90,desc:'OFERTA'};
 }
-function extrairPuffBadge(nome){
+
+function puffBadge(nome){
   const s=nome.toUpperCase();
-  let m=s.match(/(\d{1,3})\s*K\b/); if(m)return m[1]+'K';
-  m=s.match(/(\d{2})\.000/); if(m)return m[1]+'K';
-  m=s.match(/\b(V\d{2,3})\b/); if(m)return m[1];
-  return '';
+  let m=s.match(/(\d{1,3})\s*K\b/);if(m)return m[1]+'K';
+  m=s.match(/(\d{2,3})\.?000/);if(m)return m[1]+'K';
+  m=s.match(/\b(V\d{2,3})\b/);if(m)return m[1];
+  return'';
 }
-function urlImagem(path){
-  const clean=String(path).replace(/^\/+/,'');
-  const enc=clean.split('/').map(encodeURIComponent).join('/');
-  return `https://raw.githubusercontent.com/${REPO}/${BRANCH}/${enc}`;
+
+async function listarArquivos(){
+  try{
+    const r=await fetch(`https://data.jsdelivr.com/v1/packages/gh/${REPO}@${BRANCH}?structure=flat`);
+    if(!r.ok)throw 0;
+    const d=await r.json();
+    if(!Array.isArray(d.files))throw 0;
+    return d.files.map(f=>({path:f.name,name:f.name.split('/').pop()}));
+  }catch(e){
+    const r=await fetch(`https://api.github.com/repos/${REPO}/contents/?ref=${BRANCH}`);
+    if(!r.ok)throw new Error('GitHub');
+    const a=await r.json();
+    return a.filter(x=>x.type==='file').map(x=>({path:'/'+x.name,name:x.name}));
+  }
 }
-function parseArquivo(arq){
+
+function montarItem(marca,modelo,sabor,arq){
+  const b=BRAND_RULES.find(x=>norm(x.nome)===norm(marca))||detectarMarca(marca);
+  const pr=calcPreco(modelo+' '+sabor+' '+marca);
+  return{marca:b.nome,cor:b.cor,ordem:b.ordem,modelo,sabor,preco:pr.preco,orig:pr.orig,desc:pr.desc,img:urlImg(arq.path),arquivo:arq.name};
+}
+
+function parseComum(arq){
   const nome=arq.name.replace(/\.[^.]+$/,'').trim();
   let modelo,sabor;
   const sep=nome.match(/^(.+?)\s+[-–—]\s+(.+)$/);
   if(sep){modelo=sep[1].trim();sabor=sep[2].trim();}
-  else{
-    const idx=nome.lastIndexOf('-');
-    if(idx>0&&idx<nome.length-1){modelo=nome.slice(0,idx).trim();sabor=nome.slice(idx+1).trim();}
-    else{modelo=nome;sabor='Sortido';}
-  }
-  const marca=detectarMarca(modelo+' '+nome);
-  const precoFinal=getPrecoFinal(modelo+' '+nome);
-  const precoOriginal=Math.round((precoFinal/FATOR)*100)/100;
-  return {
-    modelo,sabor,marca:marca.nome,cor:marca.cor,ordem:marca.ordem,
-    preco:precoFinal,precoOriginal,img:urlImagem(arq.path),arquivo:arq.name
-  };
+  else{const i=nome.lastIndexOf('-');if(i>0&&i<nome.length-1){modelo=nome.slice(0,i).trim();sabor=nome.slice(i+1).trim();}else return null;}
+  return montarItem(detectarMarca(modelo+' '+nome).nome,modelo,sabor,arq);
 }
-async function listarArquivos(){
+
+async function carregarCatalogo(){
+  const cat=document.getElementById('catalogo');
+  cat.innerHTML='<div class="loading"><div class="spinner"></div><span>Carregando catálogo...</span></div>';
   try{
-    const r=await fetch(`https://data.jsdelivr.com/v1/packages/gh/${REPO}@${BRANCH}?structure=flat`);
-    if(!r.ok)throw new Error();
-    const d=await r.json();
-    if(!Array.isArray(d.files))throw new Error();
-    return d.files.map(f=>({path:f.name,name:f.name.split('/').pop()}));
-  }catch(e){
-    const r=await fetch(`https://api.github.com/repos/${REPO}/contents/?ref=${BRANCH}`);
-    if(!r.ok)throw new Error('Erro GitHub');
-    const arr=await r.json();
-    return arr.filter(x=>x.type==='file').map(x=>({path:'/'+x.name,name:x.name}));
-  }
-  }async function carregarCatalogo(){
-  const catalogo=document.getElementById('catalogo');
-  catalogo.innerHTML='<div class="loading"><div class="spinner"></div><span>Carregando catálogo...</span></div>';
-  try{
-    const arquivos=await listarArquivos();
-    const imagens=arquivos
-      .filter(a=>/\.(jpe?g|png|webp|gif|avif)$/i.test(a.name))
-      .sort((a,b)=>a.name.localeCompare(b.name,'pt-BR',{sensitivity:'base'}));
-
-    const logoFile=imagens.find(a=>/logo/i.test(a.name)&&!/banner|promo|capa|hero/i.test(a.name));
-    const bannerFile=imagens.find(a=>/banner|promo|capa|hero/i.test(a.name));
-
-    if(logoFile){
-      const li=document.getElementById('logoImg');
-      li.src=urlImagem(logoFile.path);
-      li.style.display='block';
-      document.getElementById('logoText').style.display='none';
+    const arqs=await listarArquivos();
+    const imgs=arqs.filter(a=>/\.(jpe?g|png|webp|gif|avif)$/i.test(a.name)).sort((a,b)=>a.name.localeCompare(b.name,'pt-BR',{sensitivity:'base'}));
+    const logo=imgs.find(a=>/logo/i.test(a.name)&&!/banner|promo|capa|hero/i.test(a.name));
+    const banner=imgs.find(a=>/banner|promo|capa|hero/i.test(a.name));
+    if(logo){const li=document.getElementById('logoImg');li.src=urlImg(logo.path);li.style.display='block';document.getElementById('logoText').style.display='none';}
+    document.getElementById('heroArea').innerHTML=banner?`<img src="${urlImg(banner.path)}" alt="Promoção">`:`<div class="hero-fallback"><div><div class="hf-tag">MEGA PROMOÇÃO</div><div class="hf-title">Pague 2 e Leve 3</div><div class="hf-sub">Pods originais • Ofertas a partir de R$ 89,90</div></div><div class="hf-pill">40% OFF</div></div>`;
+    const usados=new Set(),itens=[];
+    for(const p of Object.keys(MAP_GEMINI)){
+      const g=imgs.filter(a=>a.name.startsWith('Gemini_Generated_Image_'+p)).sort((a,b)=>a.name.localeCompare(b.name));
+      g.forEach((a,i)=>{const d=MAP_GEMINI[p][i]||MAP_GEMINI[p][0];itens.push(montarItem(d[0],d[1],d[2],a));usados.add(a.name);});
     }
-
-    const heroArea=document.getElementById('heroArea');
-    if(bannerFile){
-      heroArea.innerHTML=`<img src="${urlImagem(bannerFile.path)}" alt="Mega Promoção de Pods">`;
-    }else{
-      heroArea.innerHTML=`
-        <div class="hero-fallback">
-          <div>
-            <div class="hf-tag">MEGA PROMOÇÃO</div>
-            <div class="hf-title">Pague 2 e Leve 3</div>
-            <div class="hf-sub">Pods originais • Entrega rápida</div>
-          </div>
-          <div class="hf-pill">40% OFF</div>
-        </div>`;
-    }
-
-    const prodFiles=imagens.filter(a=>a!==logoFile&&a!==bannerFile);
-    const marcasMap=new Map();
-
-    prodFiles.forEach(a=>{
-      const item=parseArquivo(a);
-      const bKey=normalizeText(item.marca);
-      if(!marcasMap.has(bKey)){
-        marcasMap.set(bKey,{nome:item.marca,cor:item.cor,ordem:item.ordem,modelosMap:new Map()});
-      }
-      const m=marcasMap.get(bKey);
-      const modKey=normalizeText(item.modelo);
-      if(!m.modelosMap.has(modKey)){
-        m.modelosMap.set(modKey,{modelo:item.modelo,preco:item.preco,precoOriginal:item.precoOriginal,saboresMap:new Map()});
-      }
-      const mod=m.modelosMap.get(modKey);
-      const sKey=normalizeText(item.sabor);
-      if(!mod.saboresMap.has(sKey)){
-        mod.saboresMap.set(sKey,{sabor:item.sabor,img:item.img});
-      }
+    const f000=imgs.filter(a=>a.name.startsWith('file_000')).sort((a,b)=>a.name.localeCompare(b.name));
+    f000.forEach((a,i)=>{const d=MAP_FILE[i]||MAP_FILE[0];itens.push(montarItem(d[0],d[1],d[2],a));usados.add(a.name);});
+    MAP_HASH.forEach(h=>{const a=imgs.find(x=>x.name.startsWith(h.p));if(a){itens.push(montarItem(h.item[0],h.item[1],h.item[2],a));usados.add(a.name);}});
+    imgs.forEach(a=>{
+      if(usados.has(a.name)||a===logo||a===banner)return;
+      const n=a.name.toLowerCase();
+      if(/\d{2}_catalogo/.test(n)||/^gemini_generated/.test(n)||/^file_000/.test(n)||/^[0-9a-f]{20,}\./.test(n))return;
+      const it=parseComum(a);if(it){itens.push(it);usados.add(a.name);}
     });
-
-    marcas=Array.from(marcasMap.values())
-      .sort((a,b)=>a.ordem-b.ordem||a.nome.localeCompare(b.nome))
-      .map(m=>({
-        nome:m.nome,cor:m.cor,ordem:m.ordem,
-        modelos:Array.from(m.modelosMap.values())
-          .sort((a,b)=>a.modelo.localeCompare(b.modelo))
-          .map(mod=>({
-            modelo:mod.modelo,preco:mod.preco,precoOriginal:mod.precoOriginal,
-            sabores:Array.from(mod.saboresMap.values()).sort((a,b)=>a.sabor.localeCompare(b.sabor))
-          }))
-      }));
-
-    prods={};let nextId=1;
-    marcas.forEach(m=>{
-      m.modelos.forEach(mod=>{
-        mod.id=nextId;
-        prods[nextId]={id:nextId,nome:mod.modelo,marca:m.nome,cor:m.cor,preco:mod.preco,precoOriginal:mod.precoOriginal,sabores:mod.sabores};
-        nextId++;
-      });
+    const mmap=new Map();
+    itens.forEach(it=>{
+      const bk=norm(it.marca);
+      if(!mmap.has(bk))mmap.set(bk,{nome:it.marca,cor:it.cor,ordem:it.ordem,modelosMap:new Map()});
+      const m=mmap.get(bk),mk=norm(it.modelo);
+      if(!m.modelosMap.has(mk))m.modelosMap.set(mk,{modelo:it.modelo,preco:it.preco,orig:it.orig,desc:it.desc,saboresMap:new Map()});
+      const mod=m.modelosMap.get(mk),sk=norm(it.sabor);
+      if(!mod.saboresMap.has(sk))mod.saboresMap.set(sk,{sabor:it.sabor,img:it.img});
     });
-
-    if(prodFiles.length===0){
-      catalogo.innerHTML='<div class="empty">Nenhuma foto de produto encontrada.<br>Suba imagens no padrão <b>Produto - Sabor.jpg</b>.</div>';
-      return;
-    }
-    renderTabs();
-    renderCatalogo();
+    marcas=Array.from(mmap.values()).sort((a,b)=>a.ordem-b.ordem||a.nome.localeCompare(b.nome)).map(m=>({
+      nome:m.nome,cor:m.cor,ordem:m.ordem,
+      modelos:Array.from(m.modelosMap.values()).sort((a,b)=>a.modelo.localeCompare(b.modelo)).map(mod=>({
+        modelo:mod.modelo,preco:mod.preco,orig:mod.orig,desc:mod.desc,
+        sabores:Array.from(mod.saboresMap.values()).sort((a,b)=>a.sabor.localeCompare(b.sabor))
+      }))
+    }));
+    prods={};let id=1;
+    marcas.forEach(m=>m.modelos.forEach(mod=>{mod.id=id;prods[id]={id,nome:mod.modelo,marca:m.nome,cor:m.cor,preco:mod.preco,orig:mod.orig,desc:mod.desc,sabores:mod.sabores};id++;}));
+    if(!marcas.length){cat.innerHTML='<div class="empty">Nenhum produto encontrado.</div>';return;}
+    renderTabs();renderCatalogo();
   }catch(e){
-    catalogo.innerHTML='<div class="empty">Não foi possível carregar o catálogo agora.<br>Verifique a conexão e tente novamente.<br><button class="retry" onclick="carregarCatalogo()">Tentar novamente</button></div>';
+    cat.innerHTML='<div class="empty">Não foi possível carregar o catálogo agora.<br><button class="retry" onclick="carregarCatalogo()">Tentar novamente</button></div>';
   }
 }
 
 function renderTabs(){
-  const box=document.getElementById('brandTabs');
-  const total=marcas.reduce((a,m)=>a+m.modelos.length,0);
-  let html=`<button class="tab ${marcaAtivaIndex===-1?'active':''}" onclick="filtrarMarca(-1)">Todas (${total})</button>`;
-  marcas.forEach((m,i)=>{
-    html+=`<button class="tab ${marcaAtivaIndex===i?'active':''}" onclick="filtrarMarca(${i})">
-      <span class="dot" style="background:${m.cor}"></span>${escapeHtml(m.nome)} (${m.modelos.length})
-    </button>`;
-  });
-  box.innerHTML=html;
+  const box=document.getElementById('brandTabs'),total=marcas.reduce((a,m)=>a+m.modelos.length,0);
+  let h=`<button class="tab ${marcaAtivaIndex===-1?'active':''}" onclick="filtrarMarca(-1)">Todas (${total})</button>`;
+  marcas.forEach((m,i)=>{h+=`<button class="tab ${marcaAtivaIndex===i?'active':''}" onclick="filtrarMarca(${i})"><span class="dot" style="background:${m.cor}"></span>${esc(m.nome)} (${m.modelos.length})</button>`;});
+  box.innerHTML=h;
 }
-function filtrarMarca(idx){
-  marcaAtivaIndex=idx;
-  renderTabs();
-  renderCatalogo();
-  document.getElementById('catalogoTop').scrollIntoView({behavior:'smooth',block:'start'});
-}
-function aplicarBusca(valor){
-  termoBusca=normalizeText(valor);
-  renderCatalogo();
-}
-function renderCatalogo(){
-  const box=document.getElementById('catalogo');
-  const info=document.getElementById('infoBar');
-  const mostrar=marcaAtivaIndex===-1?marcas:[marcas[marcaAtivaIndex]];
-  let html='',totalMostrados=0;
+function filtrarMarca(i){marcaAtivaIndex=i;renderTabs();renderCatalogo();document.getElementById('catalogoTop').scrollIntoView({behavior:'smooth',block:'start'});}
+function aplicarBusca(v){termoBusca=norm(v);renderCatalogo();}
 
+function renderCatalogo(){
+  const box=document.getElementById('catalogo'),info=document.getElementById('infoBar');
+  const mostrar=marcaAtivaIndex===-1?marcas:[marcas[marcaAtivaIndex]];
+  let html='',total=0;
   mostrar.forEach(marca=>{
-    let cards='',qtdModelos=0;
+    let cards='',qtd=0;
     marca.modelos.forEach(mod=>{
-      const modelNorm=normalizeText(mod.modelo);
-      let saboresVisiveis=mod.sabores;
-      if(termoBusca){
-        const bateModelo=modelNorm.includes(termoBusca);
-        saboresVisiveis=mod.sabores.filter(s=>normalizeText(s.sabor).includes(termoBusca));
-        if(!bateModelo&&saboresVisiveis.length===0)return;
-        if(bateModelo)saboresVisiveis=mod.sabores;
-      }
-      qtdModelos++;totalMostrados++;
-      const capa=(saboresVisiveis[0]||mod.sabores[0]).img;
-      const badge=extrairPuffBadge(mod.modelo);
-      const qtd=mod.sabores.length;
-      cards+=`
-        <article class="card">
-          <div class="thumb">
-            ${badge?`<span class="puff-badge">${badge}</span>`:''}
-            <span class="promo-badge">-40%</span>
-            <img src="${capa}" alt="${escapeHtml(mod.modelo)}" loading="lazy" decoding="async"
-              onerror="this.onerror=null;this.src='https://placehold.co/300x300/f4f4f6/666?text=Sem+Foto'">
-          </div>
-          <div>
-            <div class="card-name">${escapeHtml(mod.modelo)}</div>
-            <div class="card-meta">${qtd>1?qtd+' sabores disponíveis':'1 sabor disponível'}</div>
-          </div>
-          <div>
-            <div class="card-price-old">${formatBRL(mod.precoOriginal)}</div>
-            <div class="card-price">${formatBRL(mod.preco)}</div>
-          </div>
-          <button class="card-btn" onclick="openFlavors(${mod.id})">Escolher sabor</button>
-        </article>`;
+      const mn=norm(mod.modelo);let sv=mod.sabores;
+      if(termoBusca){const bm=mn.includes(termoBusca);sv=mod.sabores.filter(s=>norm(s.sabor).includes(termoBusca));if(!bm&&!sv.length)return;if(bm)sv=mod.sabores;}
+      qtd++;total++;
+      const capa=(sv[0]||mod.sabores[0]).img,badge=puffBadge(mod.modelo);
+      cards+=`<article class="card"><div class="thumb">${badge?`<span class="puff-badge">${badge}</span>`:''}<span class="promo-badge">${mod.desc}</span><img src="${capa}" alt="${esc(mod.modelo)}" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/300x300/f4f4f6/666?text=Sem+Foto'"></div><div><div class="card-name">${esc(mod.modelo)}</div><div class="card-meta">${mod.sabores.length>1?mod.sabores.length+' sabores disponíveis':'1 sabor disponível'}</div></div><div><div class="card-price-old">${brl(mod.orig)}</div><div class="card-price">${brl(mod.preco)}</div></div><button class="card-btn" onclick="openFlavors(${mod.id})">Escolher sabor</button></article>`;
     });
-    if(qtdModelos>0){
-      html+=`
-        <section class="brand-section">
-          <div class="brand-head">
-            <h3 class="brand-title"><span class="brand-dot" style="background:${marca.cor}"></span>${escapeHtml(marca.nome)}</h3>
-            <span class="brand-count">${qtdModelos} modelo${qtdModelos>1?'s':''}</span>
-          </div>
-          <div class="grid">${cards}</div>
-        </section>`;
-    }
+    if(qtd>0)html+=`<section class="brand-section"><div class="brand-head"><h3 class="brand-title"><span class="brand-dot" style="background:${marca.cor}"></span>${esc(marca.nome)}</h3><span class="brand-count">${qtd} modelo${qtd>1?'s':''}</span></div><div class="grid ${qtd===1?'one':''}">${cards}</div></section>`;
   });
-  box.innerHTML=totalMostrados===0?'<div class="empty">Nenhum pod encontrado para a busca.</div>':html;
-  info.innerHTML=`<span>${totalMostrados} modelo${totalMostrados===1?'':'s'} encontrado${totalMostrados===1?'':'s'}</span><span>40% OFF</span>`;
-  }function openFlavors(id){
+  box.innerHTML=total===0?'<div class="empty">Nenhum pod encontrado para a busca.</div>':html;
+  info.innerHTML=`<span>${total} modelo${total===1?'':'s'} encontrado${total===1?'':'s'}</span><span>Mín. R$ 89,90 (refis podem ser menores)</span>`;
+}
+
+function openFlavors(id){
   currentProd=prods[id];if(!currentProd)return;
   document.getElementById('sheetTitle').innerText=currentProd.nome;
-  document.getElementById('sheetPrice').innerText=
-    `${formatBRL(currentProd.preco)} • ${currentProd.marca} • ${currentProd.sabores.length} sabor${currentProd.sabores.length>1?'es':''}`;
-  const grid=document.getElementById('flavGrid');grid.innerHTML='';
-  currentProd.sabores.forEach((s,idx)=>{
-    grid.innerHTML+=`
-      <button class="flav-item" onclick="addToCart(${currentProd.id},${idx})">
-        <img src="${s.img}" alt="${escapeHtml(s.sabor)}" loading="lazy" decoding="async"
-          onerror="this.onerror=null;this.src='https://placehold.co/100x100/f4f4f6/666?text=Pod'">
-        <span>${escapeHtml(s.sabor)}</span>
-      </button>`;
-  });
+  document.getElementById('sheetPrice').innerText=`${brl(currentProd.preco)} • ${currentProd.marca} • ${currentProd.sabores.length} sabor${currentProd.sabores.length>1?'es':''}`;
+  const g=document.getElementById('flavGrid');g.innerHTML='';
+  currentProd.sabores.forEach((s,i)=>{g.innerHTML+=`<button class="flav-item" onclick="addToCart(${currentProd.id},${i})"><img src="${s.img}" alt="${esc(s.sabor)}" onerror="this.onerror=null;this.src='https://placehold.co/100x100/f4f4f6/666?text=Pod'"><span>${esc(s.sabor)}</span></button>`;});
   document.getElementById('flavorOverlay').classList.add('on');
 }
-function closeFlavors(e){
-  if(e&&e.target!==e.currentTarget)return;
-  document.getElementById('flavorOverlay').classList.remove('on');
-  currentProd=null;
-}
-try{const saved=JSON.parse(localStorage.getItem(CART_KEY)||'[]');if(Array.isArray(saved))cart=saved;}catch(e){cart=[];}
-function saveCart(){localStorage.setItem(CART_KEY,JSON.stringify(cart));}
-function addToCart(prodId,saborIdx){
-  const p=prods[prodId];if(!p)return;
-  const s=p.sabores[saborIdx],uid=prodId+'-'+saborIdx;
-  const ex=cart.find(i=>i.uid===uid);
-  if(ex){ex.qty++;}else{cart.push({uid,prodId,nome:p.nome,marca:p.marca,preco:p.preco,img:s.img,sabor:s.sabor,qty:1});}
-  saveCart();updateBadge();closeFlavors();toggleCart(true);
-}
-function toggleCart(open){
-  const d=document.getElementById('drawer'),b=document.getElementById('cartBg');
-  if(open){d.classList.add('open');b.style.display='block';renderCart();}
-  else{d.classList.remove('open');b.style.display='none';}
-}
-function updateQty(uid,delta){
-  const item=cart.find(i=>i.uid===uid);if(!item)return;
-  item.qty+=delta;
-  if(item.qty<=0){cart=cart.filter(i=>i.uid!==uid);}
-  saveCart();updateBadge();renderCart();
-}
-function updateBadge(){document.getElementById('badge').innerText=cart.reduce((a,i)=>a+i.qty,0);}
-function calcularTotais(){
-  let subtotal=0,totalItens=0,precos=[];
-  cart.forEach(i=>{subtotal+=i.preco*i.qty;totalItens+=i.qty;for(let k=0;k<i.qty;k++)precos.push(i.preco);});
-  let desconto=0;const grupos=Math.floor(totalItens/3);
-  if(grupos>0){precos.sort((a,b)=>a-b);for(let k=0;k<grupos;k++)desconto+=precos[k];}
-  return {subtotal,desconto,totalItens,totalFinal:subtotal-desconto};
-}
+function closeFlavors(e){if(e&&e.target!==e.currentTarget)return;document.getElementById('flavorOverlay').classList.remove('on');currentProd=null;}
+
+try{const s=JSON.parse(localStorage.getItem(CART_KEY)||'[]');if(Array.isArray(s))cart=s;}catch(e){cart=[];}
+const saveCart=()=>localStorage.setItem(CART_KEY,JSON.stringify(cart));
+function addToCart(pid,si){const p=prods[pid];if(!p)return;const s=p.sabores[si],uid=pid+'-'+si,ex=cart.find(i=>i.uid===uid);if(ex)ex.qty++;else cart.push({uid,pid,nome:p.nome,marca:p.marca,preco:p.preco,img:s.img,sabor:s.sabor,qty:1});saveCart();updateBadge();closeFlavors();toggleCart(true);}
+function toggleCart(o){const d=document.getElementById('drawer'),b=document.getElementById('cartBg');if(o){d.classList.add('open');b.style.display='block';renderCart();}else{d.classList.remove('open');b.style.display='none';}}
+function updateQty(uid,d){const it=cart.find(i=>i.uid===uid);if(!it)return;it.qty+=d;if(it.qty<=0)cart=cart.filter(i=>i.uid!==uid);saveCart();updateBadge();renderCart();}
+const updateBadge=()=>document.getElementById('badge').innerText=cart.reduce((a,i)=>a+i.qty,0);
+function totais(){let sub=0,n=0,ps=[];cart.forEach(i=>{sub+=i.preco*i.qty;n+=i.qty;for(let k=0;k<i.qty;k++)ps.push(i.preco);});let desc=0;const g=Math.floor(n/3);if(g>0){ps.sort((a,b)=>a-b);for(let k=0;k<g;k++)desc+=ps[k];}return{sub,desc,n,tot:sub-desc};}
+
 function renderCart(){
-  const box=document.getElementById('cartItems'),promoBox=document.getElementById('promoBox'),discRow=document.getElementById('discRow');
-  if(cart.length===0){
-    box.innerHTML='<div class="cart-empty">Seu carrinho está vazio.<button class="card-btn" onclick="toggleCart(false)">Ver catálogo</button></div>';
-    document.getElementById('sub').innerText='R$ 0,00';document.getElementById('tot').innerText='R$ 0,00';
-    promoBox.style.display='none';discRow.style.display='none';return;
-  }
+  const box=document.getElementById('cartItems'),pb=document.getElementById('promoBox'),dr=document.getElementById('discRow');
+  if(!cart.length){box.innerHTML='<div class="cart-empty">Seu carrinho está vazio.<button class="card-btn" onclick="toggleCart(false)">Ver catálogo</button></div>';document.getElementById('sub').innerText='R$ 0,00';document.getElementById('tot').innerText='R$ 0,00';pb.style.display='none';dr.style.display='none';return;}
   box.innerHTML='';
-  cart.forEach(i=>{
-    box.innerHTML+=`
-      <div class="citem">
-        <img src="${i.img}" alt="${escapeHtml(i.nome)}" onerror="this.onerror=null;this.src='https://placehold.co/100x100/f4f4f6/666?text=Pod'">
-        <div class="cinfo">
-          <h4>${escapeHtml(i.nome)}</h4>
-          <span class="tag">Sabor: ${escapeHtml(i.sabor)}</span>
-          <p>${formatBRL(i.preco)}</p>
-        </div>
-        <div class="qty">
-          <button class="qbtn" onclick="updateQty('${i.uid}',-1)">−</button>
-          <span>${i.qty}</span>
-          <button class="qbtn" onclick="updateQty('${i.uid}',1)">+</button>
-        </div>
-      </div>`;
-  });
-  const {subtotal,desconto,totalItens,totalFinal}=calcularTotais();
-  document.getElementById('sub').innerText=formatBRL(subtotal);
-  document.getElementById('tot').innerText=formatBRL(totalFinal);
-  if(desconto>0){
-    promoBox.style.display='block';promoBox.style.background='rgba(0,200,83,.12)';promoBox.style.borderColor='var(--green)';promoBox.style.color='var(--green)';
-    promoBox.innerHTML=`🎉 <strong>Pague 2 Leve 3 aplicado!</strong><br>Você economizou ${formatBRL(desconto)}`;
-    discRow.style.display='flex';document.getElementById('disc').innerText='- '+formatBRL(desconto);
-  }else{
-    promoBox.style.display='block';promoBox.style.background='rgba(138,43,226,.12)';promoBox.style.borderColor='var(--primary)';promoBox.style.color='#d8b4fe';
-    const falta=3-totalItens;
-    promoBox.innerHTML=`💡 Adicione mais ${falta} item${falta>1?'s':''} e leve 3<br><small>O item mais barato sai grátis no Pague 2 Leve 3</small>`;
-    discRow.style.display='none';
-  }
+  cart.forEach(i=>{box.innerHTML+=`<div class="citem"><img src="${i.img}" alt="${esc(i.nome)}" onerror="this.onerror=null;this.src='https://placehold.co/100x100/f4f4f6/666?text=Pod'"><div class="cinfo"><h4>${esc(i.nome)}</h4><span class="tag">Sabor: ${esc(i.sabor)}</span><p>${brl(i.preco)}</p></div><div class="qty"><button class="qbtn" onclick="updateQty('${i.uid}',-1)">−</button><span>${i.qty}</span><button class="qbtn" onclick="updateQty('${i.uid}',1)">+</button></div></div>`;});
+  const{sub,desc,n,tot}=totais();
+  document.getElementById('sub').innerText=brl(sub);document.getElementById('tot').innerText=brl(tot);
+  if(desc>0){pb.style.display='block';pb.style.background='rgba(0,200,83,.12)';pb.style.borderColor='var(--green)';pb.style.color='var(--green)';pb.innerHTML=`🎉 <strong>Pague 2 Leve 3 aplicado!</strong><br>Você economizou ${brl(desc)}`;dr.style.display='flex';document.getElementById('disc').innerText='- '+brl(desc);}
+  else{pb.style.display='block';pb.style.background='rgba(138,43,226,.12)';pb.style.borderColor='var(--primary)';pb.style.color='#d8b4fe';const f=3-n;pb.innerHTML=`💡 Adicione mais ${f} item${f>1?'s':''} e leve 3<br><small>O item mais barato sai grátis no Pague 2 Leve 3</small>`;dr.style.display='none';}
 }
+
 function abrirCheckout(){
-  if(cart.length===0)return;
-  const {desconto,totalFinal}=calcularTotais();
-  const list=document.getElementById('checkoutList');
-  let html='',texto='*Resumo do Pedido - Unic Pods*\n\n';
-  cart.forEach(i=>{
-    const linha=i.preco*i.qty;
-    html+=`<div class="summary-item"><span>${i.qty}x ${escapeHtml(i.nome)} (${escapeHtml(i.sabor)})</span><span>${formatBRL(linha)}</span></div>`;
-    texto+=`${i.qty}x ${i.nome} - Sabor: ${i.sabor} — ${formatBRL(linha)}\n`;
-  });
-  if(desconto>0){
-    html+=`<div class="summary-item" style="color:var(--green);border-bottom:none"><span>Desconto Pague 2 Leve 3</span><span style="color:var(--green)">- ${formatBRL(desconto)}</span></div>`;
-    texto+=`\nDesconto Pague 2 Leve 3: - ${formatBRL(desconto)}\n`;
-  }
-  list.innerHTML=html;
-  document.getElementById('checkoutTotal').innerText='Total: '+formatBRL(totalFinal);
-  texto+=`\nTotal: ${formatBRL(totalFinal)}`;
-  lastOrderText=texto;
-  document.getElementById('btnCopiar').innerText='Copiar resumo do pedido';
-  document.getElementById('checkoutOverlay').classList.add('on');
+  if(!cart.length)return;
+  const{desc,tot}=totais(),list=document.getElementById('checkoutList');
+  let h='',txt='*Resumo do Pedido - Unic Pods*\n\n';
+  cart.forEach(i=>{const l=i.preco*i.qty;h+=`<div class="summary-item"><span>${i.qty}x ${esc(i.nome)} (${esc(i.sabor)})</span><span>${brl(l)}</span></div>`;txt+=`${i.qty}x ${i.nome} - Sabor: ${i.sabor} — ${brl(l)}\n`;});
+  if(desc>0){h+=`<div class="summary-item" style="color:var(--green);border-bottom:none"><span>Desconto Pague 2 Leve 3</span><span style="color:var(--green)">- ${brl(desc)}</span></div>`;txt+=`\nDesconto Pague 2 Leve 3: - ${brl(desc)}\n`;}
+  list.innerHTML=h;document.getElementById('checkoutTotal').innerText='Total: '+brl(tot);txt+=`\nTotal: ${brl(tot)}`;lastOrderText=txt;
+  document.getElementById('btnCopiar').innerText='Copiar resumo do pedido';document.getElementById('checkoutOverlay').classList.add('on');
 }
 function fecharCheckout(e){if(e&&e.target!==e.currentTarget)return;document.getElementById('checkoutOverlay').classList.remove('on');}
-async function copiarPedido(){
-  const btn=document.getElementById('btnCopiar');
-  try{
-    await navigator.clipboard.writeText(lastOrderText);
-    btn.innerText='Pedido copiado!';setTimeout(()=>btn.innerText='Copiar resumo do pedido',2000);
-  }catch(e){
-    const ta=document.createElement('textarea');ta.value=lastOrderText;document.body.appendChild(ta);ta.select();
-    try{document.execCommand('copy');}catch(_){}
-    document.body.removeChild(ta);
-    btn.innerText='Pedido copiado!';setTimeout(()=>btn.innerText='Copiar resumo do pedido',2000);
-  }
-}
+async function copiarPedido(){const b=document.getElementById('btnCopiar');try{await navigator.clipboard.writeText(lastOrderText);b.innerText='Pedido copiado!';setTimeout(()=>b.innerText='Copiar resumo do pedido',2000);}catch(e){const t=document.createElement('textarea');t.value=lastOrderText;document.body.appendChild(t);t.select();try{document.execCommand('copy');}catch(_){}document.body.removeChild(t);b.innerText='Pedido copiado!';setTimeout(()=>b.innerText='Copiar resumo do pedido',2000);}}
+
 updateBadge();
 carregarCatalogo();
 </script>
