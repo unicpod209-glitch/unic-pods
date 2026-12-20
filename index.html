@@ -179,15 +179,12 @@ header{background:rgba(8,8,12,.95);backdrop-filter:blur(12px);padding:11px 14px;
       <div><h2>Resumo do Pedido</h2><div class="sub" id="checkoutTotal">Total: R$ 0,00</div></div>
       <button class="close" onclick="fecharCheckout()">×</button>
     </div>
-    <div id="checkoutList" style="overflow-y:auto;max-height:42vh;margin-bottom:12px"></div>
-    <div style="background:#1a1a24;border:1px solid #2e2e40;border-radius:10px;padding:10px;font-size:11px;color:#b8b8c8;text-align:center;margin-bottom:12px;line-height:1.45">
-      Ofertas especiais aplicadas. Pagamento seguro via Pix/Cartão será liberado em breve.
-    </div>
-    <button class="card-btn" style="padding:12px;font-size:12.5px" id="btnCopiar" onclick="copiarPedido()">Copiar resumo do pedido</button>
+    <div id="checkoutList" style="overflow-y:auto;max-height:38vh;margin-bottom:12px"></div>
+    <button class="checkout" style="background:var(--green);margin-bottom:10px" id="btnPagar" onclick="pagarPix()">Pagar com PIX</button>
+    <button class="card-btn" style="padding:11px;font-size:12px" id="btnCopiar" onclick="copiarPedido()">Copiar resumo do pedido</button>
   </div>
-      </div><script>
-const REPO='unicpod209-glitch/unic-pods',BRANCH='main',CART_KEY='unicpods_cart_v6',MIN_POD=89.90;
-
+</div><script>
+const REPO='unicpod209-glitch/unic-pods',BRANCH='main',CART_KEY='unicpods_cart_v7',MIN_POD=89.90;
 const BRAND_RULES=[
   {nome:'Black Sheep',re:/black\s*sheep/,cor:'#f59e0b',ordem:1},
   {nome:'Elfbar',re:/elf\s*bar/,cor:'#38bdf8',ordem:2},
@@ -212,8 +209,6 @@ const BRAND_RULES=[
   {nome:'Nasty Juice',re:/nasty/,cor:'#facc15',ordem:21},
   {nome:'Refis / Acessórios',re:/refil|resisten|coil|juice|nic\s*salt|born|30ml|60ml/,cor:'#94a3b8',ordem:22}
 ];
-
-// base = média de mercado; alto:true = 40% OFF; refil/small = pode ficar abaixo de 89,90
 const PRECO_RULES=[
   {re:/refil|resisten|coil|juice|nic\s*salt|born|30ml|60ml|zomo|nasty/,base:95,alto:true,small:true},
   {re:/black\s*sheep/,base:160,alto:true},
@@ -239,40 +234,27 @@ const PRECO_RULES=[
   {re:/dinner\s*lady/,base:130,alto:false},
   {re:/maskking/,base:75,alto:false}
 ];
-
 const MAP_GEMINI={
   '26a9905883a':[['Life Pod','Life Pod 6000','Mango Ice'],['Nikbar','Nikbar 10K','Blue Razz Ice (Azul)'],['Nikbar','Nikbar 10K','Blue Razz Ice (Gradiente)'],['Nikbar','Nikbar 10K','Blueberry Ice']],
   '72f5b206cb6f':[['Black Sheep','Black Sheep 30K','Sortido'],['Black Sheep','Black Sheep 30K','Grape Ice'],['Elfbar','Elfbar BC5000','Blue Razz Ice'],['Elfbar','Elfbar BC5000','Blue Razz Ice (Display)']],
   '80469ec92dc':[['Elfbar','Elfbar BC5000','Blue Razz Ice (Rosa)'],['Voopoo','Voopoo Argus 30W','Sortido'],['Ignite','Ignite','Berry Blast'],['Elfbar','Elfbar BC10000','Blue Razz Ice']],
   'bd60708caa1':[['Life Pod','Life Pod Eco 10K','Strawberry Bubblegum'],['Oxbar','Oxbar Magic Maze Pro 2','Blue Razz'],['Lost Mary','Lost Mary MO20000 Pro','Blue Razz Ice'],['Elbaf','Elbaf 20K','Ice Fruit']]
 };
-
 const MAP_FILE=[
   ['Maskking','Maskking High GT','Strawberry Lush Ice'],['Zero Pod','Zero Pod 10K Ice','Watermelon Bubblegum Ice'],['RandM','RandM Tornado 12000','Blueberry Raspberry'],['Vozol','Vozol Star 20000','Grape Ice / Watermelon'],['Geek Bar','Geek Bar Pulse 15000','Blue Razz Ice'],['Elbaf','Elbaf 20K','Ice Fruit'],['Dinner Lady','Dinner Lady Luma 20K','Lemon Tart / Strawberry Ice'],['Lost Mary','Lost Mary MO20000 Pro','Blue Razz Ice'],['Oxbar','Oxbar Magic Maze Pro 2','Blue Razz'],['Life Pod','Life Pod Eco 10K','Strawberry Bubblegum'],['Nikbar','Nikbar 10K','Uva'],['Black Sheep','Black Sheep 30K','Strawberry Bubble / Sour Pineapple'],['Elfbar','Elfbar BC10000','Blue Razz Ice'],['Ignite','Ignite','Berry Blast']
 ];
-
 const MAP_HASH=[
   {p:'2c8bb370',item:['Vozol','Vozol Star 20000','Grape Ice / Watermelon']},
   {p:'91b1f880',item:['RandM','RandM Tornado 12000','Blueberry Raspberry']}
 ];
-
 let marcas=[],prods={},marcaAtivaIndex=-1,currentProd=null,cart=[],lastOrderText='',termoBusca='';
 const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[_-]+/g,' ').replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim();
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const brl=v=>'R$ '+Number(v).toFixed(2).replace('.',',');
 const urlImg=p=>`https://raw.githubusercontent.com/${REPO}/${BRANCH}/${String(p).replace(/^\/+/,'').split('/').map(encodeURIComponent).join('/')}`;
-
 function checkAge(ok){if(ok){document.getElementById('age').style.display='none';localStorage.setItem('ageOk','1');}else{window.location.href='https://www.google.com';}}
 if(localStorage.getItem('ageOk')==='1')document.getElementById('age').style.display='none';
-
-function detectarMarca(txt){
-  const t=norm(txt);
-  for(const r of BRAND_RULES)if(r.re.test(t))return r;
-  const w=t.split(' ').filter(x=>x&&!/^(pod|pods|refil|dispositivo|kit|puffs)$/.test(x));
-  const f=w[0]||'outros';
-  return{nome:f[0].toUpperCase()+f.slice(1),cor:'#8a2be2',ordem:99};
-}
-
+function detectarMarca(txt){const t=norm(txt);for(const r of BRAND_RULES)if(r.re.test(t))return r;const w=t.split(' ').filter(x=>x&&!/^(pod|pods|refil|dispositivo|kit|puffs)$/.test(x));const f=w[0]||'outros';return{nome:f[0].toUpperCase()+f.slice(1),cor:'#8a2be2',ordem:99};}
 function calcPreco(nome){
   const t=norm(nome);
   for(const r of PRECO_RULES){
@@ -288,15 +270,7 @@ function calcPreco(nome){
   }
   return{preco:MIN_POD,orig:99.90,desc:'OFERTA'};
 }
-
-function puffBadge(nome){
-  const s=nome.toUpperCase();
-  let m=s.match(/(\d{1,3})\s*K\b/);if(m)return m[1]+'K';
-  m=s.match(/(\d{2,3})\.?000/);if(m)return m[1]+'K';
-  m=s.match(/\b(V\d{2,3})\b/);if(m)return m[1];
-  return'';
-}
-
+function puffBadge(nome){const s=nome.toUpperCase();let m=s.match(/(\d{1,3})\s*K\b/);if(m)return m[1]+'K';m=s.match(/(\d{2,3})\.?000/);if(m)return m[1]+'K';m=s.match(/\b(V\d{2,3})\b/);if(m)return m[1];return'';}
 async function listarArquivos(){
   try{
     const r=await fetch(`https://data.jsdelivr.com/v1/packages/gh/${REPO}@${BRANCH}?structure=flat`);
@@ -311,13 +285,11 @@ async function listarArquivos(){
     return a.filter(x=>x.type==='file').map(x=>({path:'/'+x.name,name:x.name}));
   }
 }
-
 function montarItem(marca,modelo,sabor,arq){
   const b=BRAND_RULES.find(x=>norm(x.nome)===norm(marca))||detectarMarca(marca);
   const pr=calcPreco(modelo+' '+sabor+' '+marca);
   return{marca:b.nome,cor:b.cor,ordem:b.ordem,modelo,sabor,preco:pr.preco,orig:pr.orig,desc:pr.desc,img:urlImg(arq.path),arquivo:arq.name};
 }
-
 function parseComum(arq){
   const nome=arq.name.replace(/\.[^.]+$/,'').trim();
   let modelo,sabor;
@@ -326,7 +298,6 @@ function parseComum(arq){
   else{const i=nome.lastIndexOf('-');if(i>0&&i<nome.length-1){modelo=nome.slice(0,i).trim();sabor=nome.slice(i+1).trim();}else return null;}
   return montarItem(detectarMarca(modelo+' '+nome).nome,modelo,sabor,arq);
 }
-
 async function carregarCatalogo(){
   const cat=document.getElementById('catalogo');
   cat.innerHTML='<div class="loading"><div class="spinner"></div><span>Carregando catálogo...</span></div>';
@@ -375,7 +346,6 @@ async function carregarCatalogo(){
     cat.innerHTML='<div class="empty">Não foi possível carregar o catálogo agora.<br><button class="retry" onclick="carregarCatalogo()">Tentar novamente</button></div>';
   }
 }
-
 function renderTabs(){
   const box=document.getElementById('brandTabs'),total=marcas.reduce((a,m)=>a+m.modelos.length,0);
   let h=`<button class="tab ${marcaAtivaIndex===-1?'active':''}" onclick="filtrarMarca(-1)">Todas (${total})</button>`;
@@ -384,7 +354,6 @@ function renderTabs(){
 }
 function filtrarMarca(i){marcaAtivaIndex=i;renderTabs();renderCatalogo();document.getElementById('catalogoTop').scrollIntoView({behavior:'smooth',block:'start'});}
 function aplicarBusca(v){termoBusca=norm(v);renderCatalogo();}
-
 function renderCatalogo(){
   const box=document.getElementById('catalogo'),info=document.getElementById('infoBar');
   const mostrar=marcaAtivaIndex===-1?marcas:[marcas[marcaAtivaIndex]];
@@ -403,7 +372,6 @@ function renderCatalogo(){
   box.innerHTML=total===0?'<div class="empty">Nenhum pod encontrado para a busca.</div>':html;
   info.innerHTML=`<span>${total} modelo${total===1?'':'s'} encontrado${total===1?'':'s'}</span><span>Mín. R$ 89,90 (refis podem ser menores)</span>`;
 }
-
 function openFlavors(id){
   currentProd=prods[id];if(!currentProd)return;
   document.getElementById('sheetTitle').innerText=currentProd.nome;
@@ -413,7 +381,6 @@ function openFlavors(id){
   document.getElementById('flavorOverlay').classList.add('on');
 }
 function closeFlavors(e){if(e&&e.target!==e.currentTarget)return;document.getElementById('flavorOverlay').classList.remove('on');currentProd=null;}
-
 try{const s=JSON.parse(localStorage.getItem(CART_KEY)||'[]');if(Array.isArray(s))cart=s;}catch(e){cart=[];}
 const saveCart=()=>localStorage.setItem(CART_KEY,JSON.stringify(cart));
 function addToCart(pid,si){const p=prods[pid];if(!p)return;const s=p.sabores[si],uid=pid+'-'+si,ex=cart.find(i=>i.uid===uid);if(ex)ex.qty++;else cart.push({uid,pid,nome:p.nome,marca:p.marca,preco:p.preco,img:s.img,sabor:s.sabor,qty:1});saveCart();updateBadge();closeFlavors();toggleCart(true);}
@@ -421,7 +388,6 @@ function toggleCart(o){const d=document.getElementById('drawer'),b=document.getE
 function updateQty(uid,d){const it=cart.find(i=>i.uid===uid);if(!it)return;it.qty+=d;if(it.qty<=0)cart=cart.filter(i=>i.uid!==uid);saveCart();updateBadge();renderCart();}
 const updateBadge=()=>document.getElementById('badge').innerText=cart.reduce((a,i)=>a+i.qty,0);
 function totais(){let sub=0,n=0,ps=[];cart.forEach(i=>{sub+=i.preco*i.qty;n+=i.qty;for(let k=0;k<i.qty;k++)ps.push(i.preco);});let desc=0;const g=Math.floor(n/3);if(g>0){ps.sort((a,b)=>a-b);for(let k=0;k<g;k++)desc+=ps[k];}return{sub,desc,n,tot:sub-desc};}
-
 function renderCart(){
   const box=document.getElementById('cartItems'),pb=document.getElementById('promoBox'),dr=document.getElementById('discRow');
   if(!cart.length){box.innerHTML='<div class="cart-empty">Seu carrinho está vazio.<button class="card-btn" onclick="toggleCart(false)">Ver catálogo</button></div>';document.getElementById('sub').innerText='R$ 0,00';document.getElementById('tot').innerText='R$ 0,00';pb.style.display='none';dr.style.display='none';return;}
@@ -432,7 +398,6 @@ function renderCart(){
   if(desc>0){pb.style.display='block';pb.style.background='rgba(0,200,83,.12)';pb.style.borderColor='var(--green)';pb.style.color='var(--green)';pb.innerHTML=`🎉 <strong>Pague 2 Leve 3 aplicado!</strong><br>Você economizou ${brl(desc)}`;dr.style.display='flex';document.getElementById('disc').innerText='- '+brl(desc);}
   else{pb.style.display='block';pb.style.background='rgba(138,43,226,.12)';pb.style.borderColor='var(--primary)';pb.style.color='#d8b4fe';const f=3-n;pb.innerHTML=`💡 Adicione mais ${f} item${f>1?'s':''} e leve 3<br><small>O item mais barato sai grátis no Pague 2 Leve 3</small>`;dr.style.display='none';}
 }
-
 function abrirCheckout(){
   if(!cart.length)return;
   const{desc,tot}=totais(),list=document.getElementById('checkoutList');
@@ -440,11 +405,36 @@ function abrirCheckout(){
   cart.forEach(i=>{const l=i.preco*i.qty;h+=`<div class="summary-item"><span>${i.qty}x ${esc(i.nome)} (${esc(i.sabor)})</span><span>${brl(l)}</span></div>`;txt+=`${i.qty}x ${i.nome} - Sabor: ${i.sabor} — ${brl(l)}\n`;});
   if(desc>0){h+=`<div class="summary-item" style="color:var(--green);border-bottom:none"><span>Desconto Pague 2 Leve 3</span><span style="color:var(--green)">- ${brl(desc)}</span></div>`;txt+=`\nDesconto Pague 2 Leve 3: - ${brl(desc)}\n`;}
   list.innerHTML=h;document.getElementById('checkoutTotal').innerText='Total: '+brl(tot);txt+=`\nTotal: ${brl(tot)}`;lastOrderText=txt;
-  document.getElementById('btnCopiar').innerText='Copiar resumo do pedido';document.getElementById('checkoutOverlay').classList.add('on');
+  document.getElementById('btnPagar').disabled=false;
+  document.getElementById('btnPagar').innerText='Pagar com PIX';
+  document.getElementById('btnCopiar').innerText='Copiar resumo do pedido';
+  document.getElementById('checkoutOverlay').classList.add('on');
 }
 function fecharCheckout(e){if(e&&e.target!==e.currentTarget)return;document.getElementById('checkoutOverlay').classList.remove('on');}
+async function pagarPix(){
+  if(!cart.length)return;
+  const btn=document.getElementById('btnPagar');
+  btn.disabled=true;btn.innerText='Gerando PIX...';
+  try{
+    const resp=await fetch('/api/checkout',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(cart)
+    });
+    const data=await resp.json();
+    const url=data.checkoutUrl||data.payment_url||data.url||data.pix_url;
+    if(resp.ok&&url){
+      window.location.href=url;
+    }else{
+      alert('Não foi possível gerar o PIX: '+(data.error||'tente novamente em instantes'));
+      btn.disabled=false;btn.innerText='Pagar com PIX';
+    }
+  }catch(err){
+    alert('Falha de conexão com o servidor de pagamento. Tente novamente.');
+    btn.disabled=false;btn.innerText='Pagar com PIX';
+  }
+}
 async function copiarPedido(){const b=document.getElementById('btnCopiar');try{await navigator.clipboard.writeText(lastOrderText);b.innerText='Pedido copiado!';setTimeout(()=>b.innerText='Copiar resumo do pedido',2000);}catch(e){const t=document.createElement('textarea');t.value=lastOrderText;document.body.appendChild(t);t.select();try{document.execCommand('copy');}catch(_){}document.body.removeChild(t);b.innerText='Pedido copiado!';setTimeout(()=>b.innerText='Copiar resumo do pedido',2000);}}
-
 updateBadge();
 carregarCatalogo();
 </script>
