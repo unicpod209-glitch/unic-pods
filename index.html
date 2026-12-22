@@ -816,4 +816,160 @@ function salvarCliente(){
   const c={};
   CUST_FIELDS.forEach(id=>{
     const el=document.getElementById(id);
-    if(el)c[id]=el.value
+    if(el)c[id]=el.value;
+  });
+  localStorage.setItem(CUST_KEY,JSON.stringify(c));
+}
+function abrirCheckout(){
+  if(!cart.length)return;
+  const t=totais();
+  const list=document.getElementById('checkoutList');
+  let h='',txt='*Resumo do Pedido - Unic Pods*\n\n';
+  cart.forEach(i=>{
+    const l=i.preco*i.qty;
+    h+='<div class="summary-item"><span>'+i.qty+'x '+esc(i.nome)+
+      ' ('+esc(i.sabor)+')</span><span>'+brl(l)+'</span></div>';
+    txt+=i.qty+'x '+i.nome+' - Sabor: '+i.sabor+' — '+brl(l)+'\n';
+  });
+  if(t.desc>0){
+    h+='<div class="summary-item" style="color:var(--green)">'+
+      '<span>Desconto Pague 2 Leve 3</span>'+
+      '<span style="color:var(--green)">- '+brl(t.desc)+'</span></div>';
+    txt+='\nDesconto Pague 2 Leve 3: - '+brl(t.desc)+'\n';
+  }
+  h+='<div class="summary-item"><span>Frete</span><span>'+
+    (t.fr?(t.fr.gratis?'Grátis':brl(t.frete)):'a calcular')+'</span></div>';
+  txt+='\nFrete: '+(t.fr?(t.fr.gratis?'Grátis':brl(t.frete)):'a calcular')+'\n';
+  list.innerHTML=h;
+  document.getElementById('checkoutTotal').innerText='Total: '+brl(t.tot);
+  txt+='\nTotal: '+brl(t.tot);lastOrderText=txt;
+  document.getElementById('pixBox').style.display='none';
+  document.getElementById('formEndereco').style.display='block';
+  document.getElementById('btnPagar').style.display='block';
+  document.getElementById('btnPagar').disabled=false;
+  document.getElementById('btnPagar').innerText='Pagar com PIX';
+  document.getElementById('btnCopiar').style.display='block';
+  document.getElementById('btnCopiar').innerText='Copiar resumo do pedido';
+  carregarCliente();
+  atualizarFreteTela();
+  document.getElementById('checkoutOverlay').classList.add('on');
+}
+function fecharCheckout(e){
+  if(e&&e.target!==e.currentTarget)return;
+  clearInterval(pixTimer);
+  document.getElementById('checkoutOverlay').classList.remove('on');
+}
+async function pagarPix(){
+  if(!cart.length)return;
+  const nome=document.getElementById('custName').value.trim();
+  const cpf=document.getElementById('custCpf').value.replace(/\D/g,'');
+  const tel=document.getElementById('custPhone').value.replace(/\D/g,'');
+  const cep=document.getElementById('custCep').value.replace(/\D/g,'');
+  const uf=document.getElementById('custUf').value;
+  const rua=document.getElementById('custRua').value.trim();
+  const num=document.getElementById('custNum').value.trim();
+  const comp=document.getElementById('custComp').value.trim();
+  const bairro=document.getElementById('custBairro').value.trim();
+  const cidade=document.getElementById('custCidade').value.trim();
+  if(nome.length<3)return alert('Digite seu nome completo.');
+  if(cpf.length!==11&&cpf.length!==14)return alert('Digite um CPF válido (11 dígitos).');
+  if(tel.length<10)return alert('Digite um WhatsApp válido com DDD.');
+  if(cep.length!==8)return alert('Digite um CEP válido (8 dígitos).');
+  if(!uf||!rua||!num||!bairro||!cidade)return alert('Preencha endereço, número, bairro, cidade e UF.');
+  salvarCliente();
+  const t=totais();
+  const cartComFrete=cart.map(i=>({nome:i.nome,sabor:i.sabor,marca:i.marca,
+    preco:i.preco,qty:i.qty}));
+  if(t.frete>0)cartComFrete.push({nome:'Frete ('+cep+')',sabor:'Entrega',
+    marca:'Entrega',preco:t.frete,qty:1,isFrete:true});
+  const btn=document.getElementById('btnPagar');
+  btn.disabled=true;btn.innerText='Gerando PIX...';
+  try{
+    const resp=await fetch('/api/checkout',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        cart:cartComFrete,
+        customerName:nome,
+        customerDocument:cpf,
+        customerPhone:tel,
+        customerAddress:{cep:cep,rua:rua,numero:num,complemento:comp,
+          bairro:bairro,cidade:cidade,uf:uf},
+        shippingCents:Math.round(t.frete*100)
+      })
+    });
+    const data=await resp.json();
+    if(!resp.ok||!data.pixCopyPaste){
+      alert('Erro ao gerar PIX: '+(data.error||'tente novamente'));
+      btn.disabled=false;btn.innerText='Pagar com PIX';return;
+    }
+    document.getElementById('formEndereco').style.display='none';
+    document.getElementById('btnPagar').style.display='none';
+    document.getElementById('btnCopiar').style.display='none';
+    document.getElementById('pixBox').style.display='block';
+    if(data.qrCodeBase64){
+      document.getElementById('pixQr').src='data:image/png;base64,'+data.qrCodeBase64;
+      document.getElementById('pixQr').style.display='block';
+    }
+    document.getElementById('pixCode').value=data.pixCopyPaste;
+    const st=document.getElementById('pixStatus');
+    st.innerText='Aguardando pagamento...';st.style.color='#b8b8c8';
+    clearInterval(pixTimer);
+    pixTimer=setInterval(async()=>{
+      try{
+        const r=await fetch('/api/status?id='+encodeURIComponent(data.id));
+        const s=await r.json();
+        if(s.status==='paid'){
+          clearInterval(pixTimer);
+          st.innerText='✅ Pagamento confirmado! Obrigado!';st.style.color='#00c853';
+          cart=[];saveCart();updateBadge();renderCart();
+          setTimeout(()=>{fecharCheckout();toggleCart(false);},2500);
+        }else if(s.status==='expired'||s.status==='failed'){
+          clearInterval(pixTimer);
+          st.innerText='PIX expirado ou recusado. Feche e gere novamente.';
+          st.style.color='#ff3b30';
+        }
+      }catch(e){}
+    },3000);
+  }catch(err){
+    alert('Falha de conexão com o servidor de pagamento.');
+    btn.disabled=false;btn.innerText='Pagar com PIX';
+  }
+}
+async function copiarPix(){
+  try{
+    await navigator.clipboard.writeText(document.getElementById('pixCode').value);
+    const b=document.getElementById('btnCopyPix');
+    b.innerText='Código copiado!';
+    setTimeout(()=>b.innerText='Copiar código PIX',2000);
+  }catch(e){}
+}
+async function copiarPedido(){
+  const b=document.getElementById('btnCopiar');
+  const nome=document.getElementById('custName').value.trim();
+  const cpf=document.getElementById('custCpf').value.trim();
+  const tel=document.getElementById('custPhone').value.trim();
+  const cep=document.getElementById('custCep').value.trim();
+  const uf=document.getElementById('custUf').value;
+  const rua=document.getElementById('custRua').value.trim();
+  const num=document.getElementById('custNum').value.trim();
+  const comp=document.getElementById('custComp').value.trim();
+  const bairro=document.getElementById('custBairro').value.trim();
+  const cidade=document.getElementById('custCidade').value.trim();
+  let txt=lastOrderText;
+  if(nome){
+    txt+='\n\n*Dados do Cliente*\nNome: '+nome+'\nCPF: '+cpf+'\nWhatsApp: '+tel+
+      '\nEndereço: '+rua+', '+num+(comp?' - '+comp:'')+' - '+bairro+', '+
+      cidade+'/'+uf+' - CEP '+cep;
+  }
+  try{
+    await navigator.clipboard.writeText(txt);
+    b.innerText='Pedido copiado!';
+    setTimeout(()=>b.innerText='Copiar resumo do pedido',2000);
+  }catch(e){}
+}
+updateBadge();
+carregarCatalogo();
+</script>
+</body>
+</html>
