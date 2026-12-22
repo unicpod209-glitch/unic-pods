@@ -972,4 +972,188 @@ updateBadge();
 carregarCatalogo();
 </script>
 </body>
-</html>
+  <style>
+.pix-loading{display:none;text-align:center;padding:22px 14px;background:#16161f;border:1px solid var(--border);border-radius:12px;margin:8px 0}
+.pix-loading.on{display:block}
+.pix-spin{width:42px;height:42px;border:4px solid #2a2a3c;border-top-color:var(--green);border-radius:50%;animation:spin .9s linear infinite;margin:0 auto 12px}
+.pix-loading h3{font-size:14px;font-weight:800;color:#fff;margin-bottom:6px}
+.pix-loading p{font-size:11.5px;color:var(--muted);line-height:1.45;margin-bottom:10px}
+.pix-trust{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;font-size:10px;color:#b8b8c8;font-weight:700}
+.pix-trust span{background:#1f1f2b;padding:4px 8px;border-radius:6px;border:1px solid #2c2c3c}
+.pix-success{display:none;text-align:center;padding:22px 16px;background:rgba(0,200,83,.10);border:1px solid var(--green);border-radius:14px;margin:8px 0}
+.pix-success.on{display:block}
+.pix-success .ok-circle{width:62px;height:62px;border-radius:50%;background:rgba(0,200,83,.2);border:2px solid var(--green);color:var(--green);font-size:30px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+.pix-success h3{font-size:17px;font-weight:800;color:#fff;margin-bottom:8px}
+.pix-success p{font-size:12.5px;color:#d6ffe4;line-height:1.5;margin-bottom:8px}
+.pix-success .prazo{display:inline-block;background:rgba(0,200,83,.18);color:#7dffb0;font-weight:800;font-size:12px;padding:6px 12px;border-radius:8px;margin:4px 0 14px}
+.pix-countdown{font-size:11px;color:#ffd166;font-weight:700;margin-top:6px}
+</style>
+
+<script>
+(function(){
+  const sheet=document.querySelector('#checkoutOverlay .sheet');
+  if(!sheet)return;
+
+  if(!document.getElementById('pixLoading')){
+    const ld=document.createElement('div');
+    ld.id='pixLoading';
+    ld.className='pix-loading';
+    ld.innerHTML=`
+      <div class="pix-spin"></div>
+      <h3>Gerando seu PIX com segurança...</h3>
+      <p>Estamos conectando ao gateway de pagamentos.<br>Isso leva apenas alguns segundos.</p>
+      <div class="pix-trust">
+        <span>🔒 Ambiente criptografado</span>
+        <span>⚡ Confirmação automática</span>
+        <span>⏱️ Tempo estimado: até 1 minuto</span>
+      </div>`;
+    sheet.insertBefore(ld,document.getElementById('btnPagar'));
+  }
+
+  if(!document.getElementById('pixSuccess')){
+    const ok=document.createElement('div');
+    ok.id='pixSuccess';
+    ok.className='pix-success';
+    ok.innerHTML=`
+      <div class="ok-circle">✓</div>
+      <h3>Pagamento confirmado!</h3>
+      <p>Recebemos o seu pedido com sucesso.</p>
+      <div class="prazo">📲 Nossa equipe entrará em contato em até 24 horas</div>
+      <p>Vamos chamar você no WhatsApp informado para confirmar os detalhes da entrega.</p>
+      <button class="card-btn" onclick="fecharCheckout();toggleCart(false);" style="margin-top:6px;padding:11px;font-size:12.5px">Concluir</button>`;
+    sheet.insertBefore(ok,document.getElementById('btnCopiar'));
+  }
+
+  let cdTimer=null;
+  function pararTimers(){
+    clearInterval(pixTimer);
+    clearInterval(cdTimer);
+    cdTimer=null;
+  }
+
+  const fecharAntigo=window.fecharCheckout||fecharCheckout;
+  window.fecharCheckout=function(e){
+    if(e&&e.target!==e.currentTarget)return;
+    pararTimers();
+    document.getElementById('checkoutOverlay').classList.remove('on');
+  };
+
+  window.pagarPix=async function(){
+    if(!cart.length)return;
+    const nome=document.getElementById('custName').value.trim();
+    const cpf=document.getElementById('custCpf').value.replace(/\D/g,'');
+    const tel=document.getElementById('custPhone').value.replace(/\D/g,'');
+    const cep=document.getElementById('custCep').value.replace(/\D/g,'');
+    const uf=document.getElementById('custUf').value;
+    const rua=document.getElementById('custRua').value.trim();
+    const num=document.getElementById('custNum').value.trim();
+    const comp=document.getElementById('custComp').value.trim();
+    const bairro=document.getElementById('custBairro').value.trim();
+    const cidade=document.getElementById('custCidade').value.trim();
+    if(nome.length<3)return alert('Digite seu nome completo.');
+    if(cpf.length!==11&&cpf.length!==14)return alert('Digite um CPF válido.');
+    if(tel.length<10)return alert('Digite um WhatsApp válido com DDD.');
+    if(cep.length!==8)return alert('Digite um CEP válido.');
+    if(!uf||!rua||!num||!bairro||!cidade)return alert('Preencha endereço, número, bairro, cidade e UF.');
+    salvarCliente();
+
+    const t=totais();
+    const cartComFrete=cart.map(i=>({nome:i.nome,sabor:i.sabor,marca:i.marca,preco:i.preco,qty:i.qty}));
+    if(t.frete>0)cartComFrete.push({nome:'Frete ('+cep+')',sabor:'Entrega',marca:'Entrega',preco:t.frete,qty:1,isFrete:true});
+
+    const btn=document.getElementById('btnPagar');
+    const ld=document.getElementById('pixLoading');
+    const okBox=document.getElementById('pixSuccess');
+    pararTimers();
+    okBox.classList.remove('on');
+    document.getElementById('pixBox').style.display='none';
+    document.getElementById('formEndereco').style.display='none';
+    document.getElementById('btnCopiar').style.display='none';
+    btn.style.display='none';
+    ld.classList.add('on');
+
+    try{
+      const resp=await fetch('/api/checkout',{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({
+          cart:cartComFrete,
+          customerName:nome,
+          customerDocument:cpf,
+          customerPhone:tel,
+          customerAddress:{cep,rua,numero:num,complemento:comp,bairro,cidade,uf},
+          shippingCents:Math.round(t.frete*100)
+        })
+      });
+      const data=await resp.json();
+      if(!resp.ok||!data.pixCopyPaste){
+        ld.classList.remove('on');
+        document.getElementById('formEndereco').style.display='block';
+        btn.style.display='block';
+        btn.disabled=false;
+        btn.innerText='Pagar com PIX';
+        document.getElementById('btnCopiar').style.display='block';
+        return alert('Erro ao gerar PIX: '+(data.error||'tente novamente'));
+      }
+
+      ld.classList.remove('on');
+      document.getElementById('pixBox').style.display='block';
+      if(data.qrCodeBase64){
+        document.getElementById('pixQr').src='data:image/png;base64,'+data.qrCodeBase64;
+        document.getElementById('pixQr').style.display='block';
+      }
+      document.getElementById('pixCode').value=data.pixCopyPaste;
+      const st=document.getElementById('pixStatus');
+      st.innerText='Aguardando pagamento... Verificando automaticamente.';
+      st.style.color='#b8b8c8';
+
+      let cdEl=document.getElementById('pixCountdown');
+      if(!cdEl){
+        cdEl=document.createElement('div');
+        cdEl.id='pixCountdown';
+        cdEl.className='pix-countdown';
+        document.getElementById('pixBox').appendChild(cdEl);
+      }
+      cdEl.innerText='';
+
+      if(data.expiresAt){
+        const exp=new Date(data.expiresAt).getTime();
+        const tick=()=>{
+          const left=Math.max(0,Math.floor((exp-Date.now())/1000));
+          const m=String(Math.floor(left/60)).padStart(2,'0');
+          const s=String(left%60).padStart(2,'0');
+          cdEl.innerText=left>0?('⏳ QR Code expira em '+m+':'+s):'⏳ QR Code expirado';
+        };
+        tick();
+        cdTimer=setInterval(tick,1000);
+      }
+
+      clearInterval(pixTimer);
+      pixTimer=setInterval(async()=>{
+        try{
+          const r=await fetch('/api/status?id='+encodeURIComponent(data.id));
+          const s=await r.json();
+          if(s.status==='paid'){
+            pararTimers();
+            document.getElementById('pixBox').style.display='none';
+            okBox.classList.add('on');
+            cart=[];saveCart();updateBadge();renderCart();
+          }else if(s.status==='expired'||s.status==='failed'){
+            pararTimers();
+            st.innerText='PIX expirado ou recusado. Feche e gere novamente.';
+            st.style.color='#ff3b30';
+          }
+        }catch(e){}
+      },3000);
+    }catch(err){
+      ld.classList.remove('on');
+      document.getElementById('formEndereco').style.display='block';
+      btn.style.display='block';
+      btn.disabled=false;
+      btn.innerText='Pagar com PIX';
+      document.getElementById('btnCopiar').style.display='block';
+      alert('Falha de conexão com o servidor de pagamento.');
+    }
+  };
+})();
+</script>
