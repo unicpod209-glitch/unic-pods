@@ -74,38 +74,70 @@ function calcTotalCents(cart) {
   return Math.round((sub - desc + frete) * 100);
 }
 
+function getKey(env) {
+  return String(env.BLACKPAY_API_KEY || '')
+    .trim()
+    .replace(/^["']|["']$/g, '');
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.pathname === '/api/checkout' && request.method === 'POST') return checkout(request, env);
-    if (url.pathname === '/api/status' && request.method === 'GET') return status(request, env, url);
-    if (url.pathname === '/api/webhook' && request.method === 'POST') return webhook(request, env);
-    return env.ASSETS.fetch(request);
+
+    if (url.pathname === '/api/checkout' && request.method === 'POST') {
+      return checkout(request, env);
+    }
+    if (url.pathname === '/api/status' && request.method === 'GET') {
+      return status(request, env, url);
+    }
+    if (url.pathname === '/api/webhook' && request.method === 'POST') {
+      return webhook(request, env);
+    }
+
+    if (env.ASSETS) return env.ASSETS.fetch(request);
+    return new Response('Not found', { status: 404 });
   }
 };
 
 async function checkout(req, env) {
   try {
+    const key = getKey(env);
+    if (!key) {
+      return json({ error: 'BLACKPAY_API_KEY não configurada no Worker.' }, 500);
+    }
+    if (!key.startsWith('bp_live_')) {
+      return json({ error: 'Chave BLACKPAY_API_KEY inválida (deve começar com bp_live_).' }, 500);
+    }
+
     const body = await req.json();
     const amountCents = calcTotalCents(body.cart);
-    if (amountCents < 200) return json({ error: 'Valor mínimo R$ 2,00' }, 400);
+    if (amountCents < 200) {
+      return json({ error: 'Valor mínimo R$ 2,00' }, 400);
+    }
 
     const cpf = String(body.customerDocument || '').replace(/\D/g, '');
-    if (cpf.length !== 11 && cpf.length !== 14) return json({ error: 'Informe um CPF válido (11 dígitos)' }, 400);
+    if (cpf.length !== 11 && cpf.length !== 14) {
+      return json({ error: 'Informe um CPF válido (11 dígitos)' }, 400);
+    }
 
     const name = String(body.customerName || '').trim() || 'Cliente Unic Pods';
     const phone = String(body.customerPhone || '').replace(/\D/g, '');
     const addr = body.customerAddress || {};
-    const endereco = `${addr.rua || ''}, ${addr.numero || ''} ${addr.complemento || ''} - ${addr.bairro || ''}, ${addr.cidade || ''}/${addr.uf || ''} CEP ${addr.cep || ''}`.trim();
+    const endereco = (
+      (addr.rua || '') + ', ' + (addr.numero || '') +
+      (addr.complemento ? ' - ' + addr.complemento : '') +
+      ' - ' + (addr.bairro || '') + ', ' + (addr.cidade || '') +
+      '/' + (addr.uf || '') + ' CEP ' + (addr.cep || '')
+    ).trim();
 
     const resp = await fetch(API + '/pix', {
       method: 'POST',
       headers: {
-        'Authorization': 'Bearer ' + env.BLACKPAY_API_KEY,
+        'Authorization': 'Bearer ' + key,
         'Content-Type': 'application/json'
       },
       body: JSON.stringify({
-        amountCents,
+        amountCents: amountCents,
         description: ('Pedido Unic Pods - ' + endereco).slice(0, 180),
         customerName: name,
         customerDocument: cpf,
@@ -114,8 +146,17 @@ async function checkout(req, env) {
       })
     });
 
-    const data = await resp.json();
-    if (!resp.ok) return json({ error: data.message || data.error || 'Erro BlackPay' }, resp.status);
+    const text = await resp.text();
+    let data = {};
+    try { data = JSON.parse(text); } catch (e) {}
+
+    if (!resp.ok) {
+      const msg = data.message || data.error || text || ('Erro HTTP ' + resp.status);
+      if (resp.status === 401) {
+        return json({ error: 'Chave BlackPay inválida ou revogada. Gere uma nova chave no painel e atualize BLACKPAY_API_KEY.' }, 401);
+      }
+      return json({ error: 'Cobrança recusada: ' + msg }, resp.status);
+    }
 
     return json({
       id: data.id,
@@ -132,17 +173,24 @@ async function checkout(req, env) {
 
 async function status(req, env, url) {
   try {
+    const key = getKey(env);
+    if (!key) return json({ error: 'BLACKPAY_API_KEY ausente' }, 500);
+
     const id = url.searchParams.get('id');
     if (!id) return json({ error: 'ID ausente' }, 400);
 
     const r = await fetch(API + '/pix/' + encodeURIComponent(id), {
-      headers: { 'Authorization': 'Bearer ' + env.BLACKPAY_API_KEY }
+      headers: { 'Authorization': 'Bearer ' + key }
     });
 
     const d = await r.json();
     if (!r.ok) return json({ error: d.message || 'Erro BlackPay' }, r.status);
 
-    return json({ status: d.status, paidAt: d.paidAt, amountCents: d.amountCents });
+    return json({
+      status: d.status,
+      paidAt: d.paidAt,
+      amountCents: d.amountCents
+    });
   } catch (e) {
     return json({ error: e.message }, 500);
   }
@@ -151,11 +199,12 @@ async function status(req, env, url) {
 async function webhook(req, env) {
   const raw = await req.text();
   const got = req.headers.get('X-BlackPay-Signature') || '';
+  const secret = String(env.BLACKPAY_WEBHOOK_SECRET || '').trim();
 
-  if (env.BLACKPAY_WEBHOOK_SECRET) {
+  if (secret) {
     const key = await crypto.subtle.importKey(
       'raw',
-      new TextEncoder().encode(env.BLACKPAY_WEBHOOK_SECRET),
+      new TextEncoder().encode(secret),
       { name: 'HMAC', hash: 'SHA-256' },
       false,
       ['sign']
@@ -170,7 +219,7 @@ async function webhook(req, env) {
 
 function json(obj, status = 200) {
   return new Response(JSON.stringify(obj), {
-    status,
+    status: status,
     headers: { 'Content-Type': 'application/json' }
   });
 }
